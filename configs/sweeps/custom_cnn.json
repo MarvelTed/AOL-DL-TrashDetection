@@ -1,0 +1,55 @@
+{
+  "name": "custom-cnn-random",
+  "method": "random",
+  "metric": {
+    "name": "best_val_macro_f1",
+    "goal": "maximize"
+  },
+  "parameters": {
+    "first_filters": {
+      "values": [
+        8,
+        16,
+        32
+      ]
+    },
+    "kernel_size": {
+      "values": [
+        3,
+        5
+      ]
+    },
+    "head_units": {
+      "values": [
+        64,
+        128
+      ]
+    },
+    "dropout": {
+      "values": [
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "learning_rate": {
+      "values": [
+        0.0001,
+        0.0005,
+        0.001
+      ]
+    },
+    "batch_size": {
+      "values": [
+        16,
+        32
+      ]
+    },
+    "epochs": {
+      "value": 15
+    },
+    "patience": {
+      "value": 4
+    }
+  }
+}

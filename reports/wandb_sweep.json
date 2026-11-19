@@ -1,0 +1,1703 @@
+{
+  "sweep_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/sweeps/zkawc5eu",
+  "model": "efficientnetb0",
+  "trials_completed": 12,
+  "selection_metric": "validation_macro_f1",
+  "winner": {
+    "run_id": "thhwyvnv",
+    "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/thhwyvnv",
+    "directory": "artifacts/wandb-efficientnet-sweep/thhwyvnv",
+    "validation": {
+      "samples": 378,
+      "accuracy": 0.917989417989418,
+      "macro_f1": 0.8983154349931576,
+      "weighted_f1": 0.91703947481338,
+      "per_class": {
+        "cardboard": {
+          "precision": 0.9354838709677419,
+          "recall": 0.9354838709677419,
+          "f1-score": 0.9354838709677419,
+          "support": 62.0
+        },
+        "glass": {
+          "precision": 0.9565217391304348,
+          "recall": 0.9041095890410958,
+          "f1-score": 0.9295774647887324,
+          "support": 73.0
+        },
+        "metal": {
+          "precision": 0.8450704225352113,
+          "recall": 0.9836065573770492,
+          "f1-score": 0.9090909090909091,
+          "support": 61.0
+        },
+        "paper": {
+          "precision": 0.9642857142857143,
+          "recall": 0.9,
+          "f1-score": 0.9310344827586207,
+          "support": 90.0
+        },
+        "plastic": {
+          "precision": 0.8846153846153846,
+          "recall": 0.9583333333333334,
+          "f1-score": 0.92,
+          "support": 72.0
+        },
+        "trash": {
+          "precision": 0.9285714285714286,
+          "recall": 0.65,
+          "f1-score": 0.7647058823529411,
+          "support": 20.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          58,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          4,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          81,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          69,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          3,
+          13
+        ]
+      ],
+      "class_names": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+      ],
+      "confusion_matrix_axes": "rows=actual, columns=predicted"
+    },
+    "config": {
+      "backbone": "efficientnetb0",
+      "image_size": 224,
+      "dense_units": [
+        128
+      ],
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 15,
+      "patience": 4,
+      "feature_views": 2,
+      "class_weight": true,
+      "fine_tune_epochs": 0,
+      "fine_tune_layers": 20,
+      "fine_tune_learning_rate": 1e-05,
+      "seed": 42
+    },
+    "best_epoch": 15,
+    "test_set_evaluated": false
+  },
+  "trials": [
+    {
+      "run_id": "9vxoyu76",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/9vxoyu76",
+      "directory": "artifacts/wandb-efficientnet-sweep/9vxoyu76",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.91005291005291,
+        "macro_f1": 0.8964116622999608,
+        "weighted_f1": 0.9099219382916034,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9672131147540983,
+            "recall": 0.9516129032258065,
+            "f1-score": 0.959349593495935,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9041095890410958,
+            "f1-score": 0.9103448275862069,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.855072463768116,
+            "recall": 0.9672131147540983,
+            "f1-score": 0.9076923076923077,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9629629629629629,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.9122807017543859,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8701298701298701,
+            "recall": 0.9305555555555556,
+            "f1-score": 0.8993288590604027,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.8333333333333334,
+            "recall": 0.75,
+            "f1-score": 0.7894736842105263,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            66,
+            3,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            59,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            78,
+            4,
+            3
+          ],
+          [
+            0,
+            4,
+            1,
+            0,
+            67,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            1,
+            15
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          64
+        ],
+        "dropout": 0.2,
+        "learning_rate": 0.003,
+        "batch_size": 16,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 3,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "98f1imlq",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/98f1imlq",
+      "directory": "artifacts/wandb-efficientnet-sweep/98f1imlq",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.9074074074074074,
+        "macro_f1": 0.8930325326918741,
+        "weighted_f1": 0.9077232946446603,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9827586206896551,
+            "recall": 0.9193548387096774,
+            "f1-score": 0.95,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9154929577464789,
+            "recall": 0.8904109589041096,
+            "f1-score": 0.9027777777777778,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8142857142857143,
+            "recall": 0.9344262295081968,
+            "f1-score": 0.8702290076335878,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9523809523809523,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9195402298850575,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8961038961038961,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9261744966442953,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.8333333333333334,
+            "recall": 0.75,
+            "f1-score": 0.7894736842105263,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            57,
+            0,
+            3,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            65,
+            3,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            3,
+            57,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            5,
+            80,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            69,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            2,
+            15
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          128
+        ],
+        "dropout": 0.5,
+        "learning_rate": 0.001,
+        "batch_size": 64,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 14,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "qt35dk8m",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/qt35dk8m",
+      "directory": "artifacts/wandb-efficientnet-sweep/qt35dk8m",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.8968253968253969,
+        "macro_f1": 0.8655249106833346,
+        "weighted_f1": 0.8952109357548148,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9666666666666667,
+            "recall": 0.9354838709677419,
+            "f1-score": 0.9508196721311475,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9041095890410958,
+            "recall": 0.9041095890410958,
+            "f1-score": 0.9041095890410958,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8285714285714286,
+            "recall": 0.9508196721311475,
+            "f1-score": 0.8854961832061069,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9310344827586207,
+            "recall": 0.9,
+            "f1-score": 0.9152542372881356,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8783783783783784,
+            "recall": 0.9027777777777778,
+            "f1-score": 0.8904109589041096,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.7857142857142857,
+            "recall": 0.55,
+            "f1-score": 0.6470588235294118,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            58,
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            66,
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            2,
+            58,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            81,
+            3,
+            2
+          ],
+          [
+            0,
+            4,
+            2,
+            0,
+            65,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            4,
+            2,
+            11
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          128
+        ],
+        "dropout": 0.3,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": false,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 3,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "l2jbzjzm",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/l2jbzjzm",
+      "directory": "artifacts/wandb-efficientnet-sweep/l2jbzjzm",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.8809523809523809,
+        "macro_f1": 0.858343653617822,
+        "weighted_f1": 0.8832745507224684,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9166666666666666,
+            "recall": 0.8870967741935484,
+            "f1-score": 0.9016393442622951,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9538461538461539,
+            "recall": 0.8493150684931506,
+            "f1-score": 0.8985507246376812,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8,
+            "recall": 0.9180327868852459,
+            "f1-score": 0.8549618320610687,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9382716049382716,
+            "recall": 0.8444444444444444,
+            "f1-score": 0.8888888888888888,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.9066666666666666,
+            "recall": 0.9444444444444444,
+            "f1-score": 0.9251700680272109,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.5925925925925926,
+            "recall": 0.8,
+            "f1-score": 0.6808510638297872,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            3,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            62,
+            5,
+            2,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            56,
+            0,
+            1,
+            2
+          ],
+          [
+            5,
+            0,
+            3,
+            76,
+            0,
+            6
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            68,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            2,
+            16
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          128
+        ],
+        "dropout": 0.5,
+        "learning_rate": 0.0001,
+        "batch_size": 64,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 15,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "pb2kxap7",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/pb2kxap7",
+      "directory": "artifacts/wandb-efficientnet-sweep/pb2kxap7",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.9021164021164021,
+        "macro_f1": 0.8898500479996123,
+        "weighted_f1": 0.9029166640480086,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9508196721311475,
+            "recall": 0.9354838709677419,
+            "f1-score": 0.943089430894309,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.927536231884058,
+            "recall": 0.8767123287671232,
+            "f1-score": 0.9014084507042254,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.7972972972972973,
+            "recall": 0.9672131147540983,
+            "f1-score": 0.8740740740740741,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9753086419753086,
+            "recall": 0.8777777777777778,
+            "f1-score": 0.9239766081871345,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8904109589041096,
+            "recall": 0.9027777777777778,
+            "f1-score": 0.896551724137931,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1-score": 0.8,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            58,
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            64,
+            5,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            59,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            3,
+            79,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            3,
+            0,
+            65,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            16
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          256
+        ],
+        "dropout": 0.2,
+        "learning_rate": 0.001,
+        "batch_size": 64,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 6,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "912w9a47",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/912w9a47",
+      "directory": "artifacts/wandb-efficientnet-sweep/912w9a47",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.8888888888888888,
+        "macro_f1": 0.8741990304978775,
+        "weighted_f1": 0.8895149047357103,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9482758620689655,
+            "recall": 0.8870967741935484,
+            "f1-score": 0.9166666666666666,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9027777777777778,
+            "recall": 0.8904109589041096,
+            "f1-score": 0.896551724137931,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8194444444444444,
+            "recall": 0.9672131147540983,
+            "f1-score": 0.8872180451127819,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9397590361445783,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.9017341040462428,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8873239436619719,
+            "recall": 0.875,
+            "f1-score": 0.8811188811188811,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.7272727272727273,
+            "recall": 0.8,
+            "f1-score": 0.7619047619047619,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            55,
+            0,
+            3,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            65,
+            3,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            59,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            78,
+            2,
+            4
+          ],
+          [
+            0,
+            5,
+            3,
+            0,
+            63,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            16
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          256
+        ],
+        "dropout": 0.5,
+        "learning_rate": 0.0001,
+        "batch_size": 64,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 14,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "ia55ww4o",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/ia55ww4o",
+      "directory": "artifacts/wandb-efficientnet-sweep/ia55ww4o",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.8994708994708994,
+        "macro_f1": 0.8789106474639162,
+        "weighted_f1": 0.8987947010954236,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9642857142857143,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.9152542372881356,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9154929577464789,
+            "recall": 0.8904109589041096,
+            "f1-score": 0.9027777777777778,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8169014084507042,
+            "recall": 0.9508196721311475,
+            "f1-score": 0.8787878787878788,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9222222222222223,
+            "recall": 0.9222222222222223,
+            "f1-score": 0.9222222222222223,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8933333333333333,
+            "recall": 0.9305555555555556,
+            "f1-score": 0.9115646258503401,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.8666666666666667,
+            "recall": 0.65,
+            "f1-score": 0.7428571428571429,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            54,
+            0,
+            3,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            65,
+            5,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            2,
+            58,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            83,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            2,
+            0,
+            67,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            3,
+            13
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          256
+        ],
+        "dropout": 0.3,
+        "learning_rate": 0.0001,
+        "batch_size": 16,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": false,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 11,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "wj5qdgt8",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/wj5qdgt8",
+      "directory": "artifacts/wandb-efficientnet-sweep/wj5qdgt8",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.9047619047619048,
+        "macro_f1": 0.8839443781702919,
+        "weighted_f1": 0.9039177726328494,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9206349206349206,
+            "recall": 0.9354838709677419,
+            "f1-score": 0.928,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9054054054054054,
+            "recall": 0.9178082191780822,
+            "f1-score": 0.9115646258503401,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8382352941176471,
+            "recall": 0.9344262295081968,
+            "f1-score": 0.8837209302325582,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9634146341463414,
+            "recall": 0.8777777777777778,
+            "f1-score": 0.9186046511627907,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8947368421052632,
+            "recall": 0.9444444444444444,
+            "f1-score": 0.918918918918919,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.8666666666666667,
+            "recall": 0.65,
+            "f1-score": 0.7428571428571429,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            58,
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            67,
+            3,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            57,
+            0,
+            1,
+            0
+          ],
+          [
+            4,
+            0,
+            4,
+            79,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            68,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            3,
+            13
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          128
+        ],
+        "dropout": 0.2,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": false,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 7,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "g8uzns2f",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/g8uzns2f",
+      "directory": "artifacts/wandb-efficientnet-sweep/g8uzns2f",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.8941798941798942,
+        "macro_f1": 0.8791159920809258,
+        "weighted_f1": 0.8948962200092814,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9491525423728814,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.9256198347107438,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9402985074626866,
+            "recall": 0.863013698630137,
+            "f1-score": 0.9,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.7733333333333333,
+            "recall": 0.9508196721311475,
+            "f1-score": 0.8529411764705882,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9397590361445783,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.9017341040462428,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.9066666666666666,
+            "recall": 0.9444444444444444,
+            "f1-score": 0.9251700680272109,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.7894736842105263,
+            "recall": 0.75,
+            "f1-score": 0.7692307692307693,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            6,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            58,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            4,
+            78,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            68,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            1,
+            15
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          128
+        ],
+        "dropout": 0.5,
+        "learning_rate": 0.0001,
+        "batch_size": 16,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 15,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "thhwyvnv",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/thhwyvnv",
+      "directory": "artifacts/wandb-efficientnet-sweep/thhwyvnv",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.917989417989418,
+        "macro_f1": 0.8983154349931576,
+        "weighted_f1": 0.91703947481338,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9354838709677419,
+            "recall": 0.9354838709677419,
+            "f1-score": 0.9354838709677419,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9565217391304348,
+            "recall": 0.9041095890410958,
+            "f1-score": 0.9295774647887324,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8450704225352113,
+            "recall": 0.9836065573770492,
+            "f1-score": 0.9090909090909091,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9642857142857143,
+            "recall": 0.9,
+            "f1-score": 0.9310344827586207,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.8846153846153846,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.92,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.9285714285714286,
+            "recall": 0.65,
+            "f1-score": 0.7647058823529411,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            58,
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            66,
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            3,
+            81,
+            2,
+            1
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            69,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            3,
+            13
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          128
+        ],
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 15,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "zi4iaihb",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/zi4iaihb",
+      "directory": "artifacts/wandb-efficientnet-sweep/zi4iaihb",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.9074074074074074,
+        "macro_f1": 0.8813353331949245,
+        "weighted_f1": 0.9062004329809389,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9655172413793104,
+            "recall": 0.9032258064516129,
+            "f1-score": 0.9333333333333333,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9041095890410958,
+            "f1-score": 0.9103448275862069,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.821917808219178,
+            "recall": 0.9836065573770492,
+            "f1-score": 0.8955223880597015,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9431818181818182,
+            "recall": 0.9222222222222223,
+            "f1-score": 0.9325842696629213,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.9041095890410958,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9103448275862069,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.8571428571428571,
+            "recall": 0.6,
+            "f1-score": 0.7058823529411765,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            56,
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            66,
+            4,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            60,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            83,
+            1,
+            1
+          ],
+          [
+            0,
+            4,
+            1,
+            0,
+            66,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            2,
+            2,
+            12
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          128
+        ],
+        "dropout": 0.2,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": true,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 7,
+      "test_set_evaluated": false
+    },
+    {
+      "run_id": "ujjxlwrd",
+      "run_url": "https://forge.coreweave.com/wandb/marvel-tedyanto-binus-university/trashnet-classification/runs/ujjxlwrd",
+      "directory": "artifacts/wandb-efficientnet-sweep/ujjxlwrd",
+      "validation": {
+        "samples": 378,
+        "accuracy": 0.9021164021164021,
+        "macro_f1": 0.8882098625578391,
+        "weighted_f1": 0.9016648224817115,
+        "per_class": {
+          "cardboard": {
+            "precision": 0.9473684210526315,
+            "recall": 0.8709677419354839,
+            "f1-score": 0.907563025210084,
+            "support": 62.0
+          },
+          "glass": {
+            "precision": 0.9545454545454546,
+            "recall": 0.863013698630137,
+            "f1-score": 0.9064748201438849,
+            "support": 73.0
+          },
+          "metal": {
+            "precision": 0.8405797101449275,
+            "recall": 0.9508196721311475,
+            "f1-score": 0.8923076923076924,
+            "support": 61.0
+          },
+          "paper": {
+            "precision": 0.9230769230769231,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9281767955801105,
+            "support": 90.0
+          },
+          "plastic": {
+            "precision": 0.85,
+            "recall": 0.9444444444444444,
+            "f1-score": 0.8947368421052632,
+            "support": 72.0
+          },
+          "trash": {
+            "precision": 0.9333333333333333,
+            "recall": 0.7,
+            "f1-score": 0.8,
+            "support": 20.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            54,
+            0,
+            2,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            63,
+            4,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            1,
+            58,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            84,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            68,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            2,
+            14
+          ]
+        ],
+        "class_names": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "confusion_matrix_axes": "rows=actual, columns=predicted"
+      },
+      "config": {
+        "backbone": "efficientnetb0",
+        "image_size": 224,
+        "dense_units": [
+          64
+        ],
+        "dropout": 0.5,
+        "learning_rate": 0.0001,
+        "batch_size": 16,
+        "epochs": 15,
+        "patience": 4,
+        "feature_views": 2,
+        "class_weight": false,
+        "fine_tune_epochs": 0,
+        "fine_tune_layers": 20,
+        "fine_tune_learning_rate": 1e-05,
+        "seed": 42
+      },
+      "best_epoch": 15,
+      "test_set_evaluated": false
+    }
+  ],
+  "exported_model": "artifacts/wandb-efficientnet-sweep/verified-winner-e5052556/best.keras",
+  "test_set_evaluated": false,
+  "recorded_date": "2026-11-19",
+  "remote_state": "FINISHED",
+  "remote_run_states": {
+    "finished": 12
+  },
+  "initial_macro_f1": 0.902446516917212,
+  "selected_serving_model": "original_efficientnetb0",
+  "serving_model_replaced": false,
+  "feature_identity": {
+    "source": "artifacts/transfer-comparison/efficientnetb0",
+    "manifest_sha256": "3c6d2059881650e3c80f509afe86aa292d1bee83564bbfa70cf989a9bded33c1",
+    "feature_cache_sha256": "504c3830441c855977a32551a54fbe328d99ded7d9e7a428d7137fee800b42f5",
+    "source_model_sha256": "9c8d487aa5d2a921277514b9c8c59963de89370b9935cf3f2b6f5f92562808c3",
+    "backbone": "efficientnetb0",
+    "image_size": 224,
+    "feature_views": 2,
+    "seed": 42,
+    "versions": {
+      "tensorflow": "2.20.0",
+      "keras": "3.15.1",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.9.1"
+    },
+    "policy": "First training view clean; remaining views independently augmented once, then cached. Frozen encoder uses inference mode; validation is clean. Cached views do not change per epoch.",
+    "validation": "Labels/counts/shapes/hash/version checked; four cached validation vectors reproduced from source encoder. Source training views are reused unchanged."
+  },
+  "export_verified": true,
+  "container_built": false,
+  "publicly_deployed": false
+}

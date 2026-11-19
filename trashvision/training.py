@@ -96,7 +96,7 @@ def plot_results(history, metrics, output):
     fig.savefig(output / "validation_confusion_matrix.png", dpi=150)
     fig.clear()
 
-def train_baseline(config, output_dir):
+def train_baseline(config, output_dir, extra_callbacks=None):
     """Train a fresh CNN; save the best full checkpoint plus metrics and metadata."""
     config = validate_config(config)
     output = Path(output_dir).resolve()
@@ -123,6 +123,7 @@ def train_baseline(config, output_dir):
         weights = {index: len(train_rows) / (len(names) * int(count)) for index, count in enumerate(counts)}
     callbacks = [
         ValidationMacroF1(val, names),
+        *list(extra_callbacks or []),
         keras.callbacks.TerminateOnNaN(),
         keras.callbacks.ModelCheckpoint(output / "best.keras", monitor="val_macro_f1",
                                         mode="max", save_best_only=True, verbose=1),
