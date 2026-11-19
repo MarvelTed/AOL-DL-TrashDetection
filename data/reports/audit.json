@@ -1,0 +1,183 @@
+{
+  "exact_duplicate_groups": [
+    {
+      "paths": [
+        "data/raw/dataset-resized/glass/glass115.jpg",
+        "data/raw/dataset-resized/metal/metal91.jpg"
+      ],
+      "conflicting_labels": true
+    },
+    {
+      "paths": [
+        "data/raw/dataset-resized/glass/glass176.jpg",
+        "data/raw/dataset-resized/plastic/plastic152.jpg"
+      ],
+      "conflicting_labels": true
+    },
+    {
+      "paths": [
+        "data/raw/dataset-resized/glass/glass389.jpg",
+        "data/raw/dataset-resized/plastic/plastic332.jpg"
+      ],
+      "conflicting_labels": true
+    }
+  ],
+  "excluded": [
+    {
+      "path": "data/raw/dataset-resized/glass/glass115.jpg",
+      "reason": "exact_duplicate_conflicting_labels"
+    },
+    {
+      "path": "data/raw/dataset-resized/metal/metal91.jpg",
+      "reason": "exact_duplicate_conflicting_labels"
+    },
+    {
+      "path": "data/raw/dataset-resized/glass/glass176.jpg",
+      "reason": "exact_duplicate_conflicting_labels"
+    },
+    {
+      "path": "data/raw/dataset-resized/plastic/plastic152.jpg",
+      "reason": "exact_duplicate_conflicting_labels"
+    },
+    {
+      "path": "data/raw/dataset-resized/glass/glass389.jpg",
+      "reason": "exact_duplicate_conflicting_labels"
+    },
+    {
+      "path": "data/raw/dataset-resized/plastic/plastic332.jpg",
+      "reason": "exact_duplicate_conflicting_labels"
+    }
+  ],
+  "near_duplicate_pairs": [
+    {
+      "left": "data/raw/dataset-resized/cardboard/cardboard15.jpg",
+      "right": "data/raw/dataset-resized/cardboard/cardboard361.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/cardboard/cardboard386.jpg",
+      "right": "data/raw/dataset-resized/cardboard/cardboard72.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/metal/metal120.jpg",
+      "right": "data/raw/dataset-resized/metal/metal50.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/metal/metal155.jpg",
+      "right": "data/raw/dataset-resized/metal/metal6.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper101.jpg",
+      "right": "data/raw/dataset-resized/paper/paper108.jpg",
+      "distance": 0
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper180.jpg",
+      "right": "data/raw/dataset-resized/paper/paper284.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper305.jpg",
+      "right": "data/raw/dataset-resized/paper/paper308.jpg",
+      "distance": 0
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper246.jpg",
+      "right": "data/raw/dataset-resized/paper/paper349.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper185.jpg",
+      "right": "data/raw/dataset-resized/paper/paper390.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper152.jpg",
+      "right": "data/raw/dataset-resized/paper/paper392.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper2.jpg",
+      "right": "data/raw/dataset-resized/paper/paper40.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper345.jpg",
+      "right": "data/raw/dataset-resized/paper/paper451.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper459.jpg",
+      "right": "data/raw/dataset-resized/paper/paper466.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper135.jpg",
+      "right": "data/raw/dataset-resized/paper/paper496.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper314.jpg",
+      "right": "data/raw/dataset-resized/paper/paper53.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper522.jpg",
+      "right": "data/raw/dataset-resized/paper/paper534.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper123.jpg",
+      "right": "data/raw/dataset-resized/paper/paper547.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper176.jpg",
+      "right": "data/raw/dataset-resized/paper/paper549.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper457.jpg",
+      "right": "data/raw/dataset-resized/paper/paper553.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper540.jpg",
+      "right": "data/raw/dataset-resized/paper/paper56.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper68.jpg",
+      "right": "data/raw/dataset-resized/paper/paper74.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper474.jpg",
+      "right": "data/raw/dataset-resized/paper/paper89.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/paper/paper147.jpg",
+      "right": "data/raw/dataset-resized/paper/paper99.jpg",
+      "distance": 2
+    },
+    {
+      "left": "data/raw/dataset-resized/metal/metal154.jpg",
+      "right": "data/raw/dataset-resized/plastic/plastic10.jpg",
+      "distance": 4
+    },
+    {
+      "left": "data/raw/dataset-resized/metal/metal159.jpg",
+      "right": "data/raw/dataset-resized/plastic/plastic11.jpg",
+      "distance": 2
+    }
+  ],
+  "visual_review": {
+    "date": "2026-11-19",
+    "scope": "All 3 exact duplicate pairs and all 25 pHash candidate pairs in the contact sheet; 30 training examples, five per class.",
+    "findings": "Exact conflicting pairs are excluded. Many perceptual pairs are matching paper views; some are false positives, including a metal/plastic pair. All candidates remain conservatively grouped without relabeling. Material ambiguity remains; this is not a complete semantic label audit."
+  }
+}
