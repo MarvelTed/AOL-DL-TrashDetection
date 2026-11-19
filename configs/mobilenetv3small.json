@@ -1,0 +1,18 @@
+{
+  "backbone": "mobilenetv3small",
+  "image_size": 224,
+  "dense_units": [
+    128
+  ],
+  "dropout": 0.3,
+  "learning_rate": 0.001,
+  "batch_size": 16,
+  "epochs": 10,
+  "patience": 4,
+  "feature_views": 2,
+  "class_weight": false,
+  "fine_tune_epochs": 0,
+  "fine_tune_layers": 20,
+  "fine_tune_learning_rate": 0.00001,
+  "seed": 42
+}
