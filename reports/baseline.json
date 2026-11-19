@@ -1,0 +1,209 @@
+{
+  "config": {
+    "conv_filters": [
+      8,
+      32
+    ],
+    "kernel_size": 5,
+    "dense_units": [
+      64,
+      32
+    ],
+    "dropout": 0.3,
+    "pooling": "flatten",
+    "activation": "relu",
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "epochs": 10,
+    "patience": 4,
+    "augment": true,
+    "class_weight": false,
+    "seed": 42
+  },
+  "parameter_count": 1731750,
+  "epochs_completed": 10,
+  "best_epoch": 10,
+  "selection_metric": "val_macro_f1",
+  "selection_mode": "max",
+  "validation": {
+    "samples": 378,
+    "accuracy": 0.5052910052910053,
+    "macro_f1": 0.45268609048042463,
+    "weighted_f1": 0.4947332701505355,
+    "per_class": {
+      "cardboard": {
+        "precision": 0.7058823529411765,
+        "recall": 0.7741935483870968,
+        "f1-score": 0.7384615384615385,
+        "support": 62.0
+      },
+      "glass": {
+        "precision": 0.38202247191011235,
+        "recall": 0.4657534246575342,
+        "f1-score": 0.41975308641975306,
+        "support": 73.0
+      },
+      "metal": {
+        "precision": 0.4111111111111111,
+        "recall": 0.6065573770491803,
+        "f1-score": 0.4900662251655629,
+        "support": 61.0
+      },
+      "paper": {
+        "precision": 0.6206896551724138,
+        "recall": 0.4,
+        "f1-score": 0.4864864864864865,
+        "support": 90.0
+      },
+      "plastic": {
+        "precision": 0.4861111111111111,
+        "recall": 0.4861111111111111,
+        "f1-score": 0.4861111111111111,
+        "support": 72.0
+      },
+      "trash": {
+        "precision": 1.0,
+        "recall": 0.05,
+        "f1-score": 0.09523809523809523,
+        "support": 20.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        48,
+        6,
+        5,
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        34,
+        18,
+        4,
+        13,
+        0
+      ],
+      [
+        2,
+        8,
+        37,
+        13,
+        1,
+        0
+      ],
+      [
+        4,
+        12,
+        15,
+        36,
+        23,
+        0
+      ],
+      [
+        8,
+        21,
+        8,
+        0,
+        35,
+        0
+      ],
+      [
+        2,
+        8,
+        7,
+        2,
+        0,
+        1
+      ]
+    ],
+    "class_names": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic",
+      "trash"
+    ],
+    "confusion_matrix_axes": "rows=actual, columns=predicted"
+  },
+  "history": {
+    "accuracy": [
+      0.28045326471328735,
+      0.322946161031723,
+      0.39603400230407715,
+      0.3881019949913025,
+      0.4407931864261627,
+      0.454957515001297,
+      0.4623229503631592,
+      0.4940509796142578,
+      0.5099149942398071,
+      0.5076487064361572
+    ],
+    "loss": [
+      1.6780714988708496,
+      1.6074979305267334,
+      1.4808752536773682,
+      1.4896899461746216,
+      1.3712966442108154,
+      1.3722097873687744,
+      1.35868239402771,
+      1.292563557624817,
+      1.287100076675415,
+      1.2746610641479492
+    ],
+    "val_accuracy": [
+      0.29894179105758667,
+      0.39947089552879333,
+      0.46296295523643494,
+      0.45502644777297974,
+      0.420634925365448,
+      0.4841269850730896,
+      0.45767197012901306,
+      0.42592594027519226,
+      0.47354498505592346,
+      0.5052909851074219
+    ],
+    "val_loss": [
+      1.6053627729415894,
+      1.4737917184829712,
+      1.3168081045150757,
+      1.3344600200653076,
+      1.3788683414459229,
+      1.2866897583007812,
+      1.3198988437652588,
+      1.4725393056869507,
+      1.2758442163467407,
+      1.22953200340271
+    ],
+    "val_macro_f1": [
+      0.16186758186758185,
+      0.32306732792123394,
+      0.40105405841945463,
+      0.396432842970684,
+      0.37259436528710216,
+      0.41737085083641157,
+      0.39258341403607155,
+      0.36973901276900034,
+      0.409128584060728,
+      0.45268609048042463
+    ]
+  },
+  "elapsed_seconds": 167.82219569999143,
+  "test_set_evaluated": false,
+  "save_reload_verified": true,
+  "manifest_sha256": "3c6d2059881650e3c80f509afe86aa292d1bee83564bbfa70cf989a9bded33c1",
+  "dataset_archive_sha256": "0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2",
+  "versions": {
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1"
+  },
+  "scope": "Initial baseline, selected and assessed on validation data; not a held-out test or camera result.",
+  "run_name": "baseline",
+  "checked_date": "2026-11-19",
+  "checkpoint_location": "artifacts/baseline/best.keras (local, ignored by Git)",
+  "checkpoint_sha256": "eaac5b633f5e90ada861f73dccfdb20c1cd6f9f9d76db388478b16ed7cc6d860"
+}

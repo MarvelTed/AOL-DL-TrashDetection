@@ -8,7 +8,7 @@ Implementation checklist: [todolist.md](todolist.md).
 
 The user wants a camera-based trash recognition project with a model they can define and tweak themselves, like `preprice3.ipynb`, and parameter sweeps like `Sesi4_WandB_Image.ipynb`.
 
-The initial exchange was explicitly a discussion. The follow-up requested saving the to-do list and context in a dedicated folder. On 2026-11-19, the user authorized hardware inspection, environment setup, and TrashNet preparation. Those setup tasks are now complete; baseline model training and camera implementation remain future work.
+The initial exchange was explicitly a discussion. The follow-up requested saving the to-do list and context in a dedicated folder. On 2026-11-19, the user authorized hardware inspection, environment setup, and TrashNet preparation. Those setup tasks are complete. The user then authorized building the CNN baseline and requested separate Git commits. They subsequently changed GitHub publication to local commits only. The initial baseline has now been implemented and trained; camera implementation remains future work.
 
 ## Existing notebooks inspected
 
@@ -123,6 +123,35 @@ Use fixed dataset partitions and validation/development sessions for all tuning.
 - `trashvision/data.py` streams RGB float32 batches at 128 x 128 normalized to [0, 1], with integer labels and default batch size 16. Use sparse categorical cross-entropy. Horizontal flips, rotation, and zoom apply only to training images; validation and test are unaugmented.
 - Dependency compatibility, augmented/validation/test batch shapes and ranges, a disposable two-image training update, and `.keras` save/reload prediction equivalence passed. A repeat preparation run produced an identical manifest checksum.
 
+## CNN baseline completed (2026-11-19)
+
+- `trashvision/model.py` defines `build_model(config, num_classes)` using manually written Keras layers and random weights; `configs/baseline.json` controls architecture and training values.
+- Initial architecture: Conv2D(8, 5 x 5), MaxPool, Conv2D(32, 5 x 5), MaxPool, Flatten, Dense(64), Dense(32), Dropout(0.3), Dense(6, softmax). Total parameters: 1,731,750. Loss: sparse categorical cross-entropy; optimizer: Adam at learning rate 0.001.
+- The initial run used batch size 16, seed 42, training-only augmentation, no class weights, a 10-epoch budget, and early-stopping patience 4. Epoch 10 was the best by validation macro-F1; early stopping did not trigger before the epoch budget.
+- `trashvision/training.py` loads only train/validation splits, adds validation macro-F1 to epoch logs before checkpoint/early-stopping callbacks, and reloads the best full checkpoint before reporting. An existing nonempty run directory is protected from overwrite.
+- Measured on 378 validation examples: accuracy 0.505291, macro-F1 0.452686. Trash recall is 0.05 (1/20), and cardboard recall is 0.774194 (48/62). The baseline needs improvement; these are validation results used during checkpoint selection, not final acceptance results.
+- The local run is `artifacts/baseline/`: `best.keras`, `metadata.json`, `metrics.json`, `history.csv`, model summary, learning curves, and validation confusion matrix. Model artifacts stay ignored by Git. Small tracked reports and plots are in `reports/`.
+- `scripts/train_baseline.py` supports configurable JSON, epoch override, and a fresh output directory. Default outputs are timestamped. No W&B login/upload occurs.
+- `notebooks/02_cnn_baseline.ipynb` shows editable configuration, the shared model source, model summary, optional fresh training, validation metrics/plots, and saved-model predictions. Training is disabled by default for inspection; enable `RUN_TRAINING` for a new run. Restart the notebook kernel after editing Python modules.
+- Four focused checks passed: macro-F1 including a completely missed class, a custom architecture's probability output, invalid configuration rejection, and existing-output protection. Full notebook execution and saved-model prediction equivalence also passed.
+- Next experiments identified from validation findings: training-only class weights, a longer budget with early stopping, architecture/dropout/augmentation comparisons, and Flatten versus global average pooling. No additional experiment or sweep has been run.
+
+## Future comparison requested by the user: transfer learning
+
+After the custom CNN baseline, the user wants to try the common alternative of reusing a pretrained model. They explicitly requested recording the idea first; no transfer-learning implementation or pretrained-weight download is authorized for the current baseline task.
+
+Plan a separate Keras classifier using MobileNetV3Small, with EfficientNetB0 as another comparison candidate. These are existing CNN architectures that can reuse ImageNet-pretrained features. Replace the original head with a six-class TrashNet head, train the head while the backbone is frozen, then optionally fine-tune selected layers with a lower learning rate. Keep manual control of head architecture, dropout, optimizer settings, training budget, and which layers train; add these to later W&B sweeps.
+
+Use the same fixed split, class mapping, and validation-only selection. Apply each model's documented input preprocessing and input size; the baseline loader produces [0, 1] floats, so account for any preprocessing built into the pretrained application model. Avoid double rescaling. Fine-tuning data remains TrashNet; pretrained initialization itself comes from prior ImageNet training.
+
+Preserve the custom model as the first comparison. Compare macro-F1, per-class recall (especially trash), training time, parameter count/model size, and measured latency, documenting different input sizes and budgets. A pretrained classifier still predicts a category for a crop; it does not by itself add bounding-box prediction. Keep test data reserved until all model/configuration choices are finished.
+
+References: [Keras transfer learning](https://keras.io/guides/transfer_learning/), [MobileNet applications](https://keras.io/api/applications/mobilenet/), [EfficientNet applications](https://keras.io/api/applications/efficientnet/).
+
+## Git publication decision
+
+The user initially requested GitHub publication in sections, then explicitly changed the request to local commits only because the branch has not been published. There is no remote configured. Keep commits local unless the user later requests publication and supplies or configures a destination.
+
 ## Handoff status
 
-The next step is to build the editable baseline Keras CNN using the prepared loader and the original `preprice3.ipynb` as the architectural reference. No baseline classifier has been trained, no accuracy targets have been measured, and no camera application or W&B sweep has been run. The disposable training-batch verification is an environment check, not a project model. Original notebooks remain preserved.
+The editable baseline and its first training run are complete. The user requested noting a future transfer-learning comparison after the custom baseline. That comparison and W&B sweeps remain planned; both must preserve the fixed split and validation-only selection workflow. Camera implementation and final test/camera acceptance evaluation remain outstanding. Original notebooks remain preserved.

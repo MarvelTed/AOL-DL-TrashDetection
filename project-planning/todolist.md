@@ -46,14 +46,29 @@ Use validation/development data to tune thresholds and localization. Freeze sett
 
 ## 3. Build the editable Keras CNN
 
-- [ ] Create a training notebook based on `preprice3.ipynb`, preserving the original.
-- [ ] Implement `build_model(config, num_classes)` with manually defined layers and random initial weights.
-- [ ] Start with Conv2D/ReLU and pooling blocks, Flatten, Dense, Dropout, and a softmax class output.
-- [ ] Make filter counts, kernel size, dense units, dropout, and learning rate configurable.
-- [ ] Match the loss to the label encoding: categorical cross-entropy for one-hot labels, or sparse categorical cross-entropy for integer labels.
-- [ ] Train a baseline using validation-based early stopping and best-checkpoint selection.
-- [ ] Inspect learning curves, validation macro-F1, per-class precision/recall, and a confusion matrix.
-- [ ] Use validation findings to decide whether to change augmentation, class weighting, architecture, or pooling.
+- [x] Create a training notebook based on `preprice3.ipynb`, preserving the original.
+- [x] Implement `build_model(config, num_classes)` with manually defined layers and random initial weights.
+- [x] Start with Conv2D/ReLU and pooling blocks, Flatten, Dense, Dropout, and a softmax class output.
+- [x] Make filter counts, kernel size, dense units, dropout, and learning rate configurable.
+- [x] Match the loss to the label encoding: categorical cross-entropy for one-hot labels, or sparse categorical cross-entropy for integer labels.
+- [x] Train a baseline using validation-based early stopping and best-checkpoint selection.
+- [x] Inspect learning curves, validation macro-F1, per-class precision/recall, and a confusion matrix.
+- [x] Use validation findings to decide whether to change augmentation, class weighting, architecture, or pooling.
+
+## 3a. Planned comparison: transfer learning
+
+The user requested noting this for implementation after the custom CNN baseline. Do not replace the custom baseline or start this work as part of the current baseline task.
+
+- [ ] Add a separate pretrained-classifier experiment, starting with MobileNetV3Small; optionally compare EfficientNetB0.
+- [ ] Reuse the fixed TrashNet split and six-class mapping. ImageNet-pretrained weights provide initialization; task-specific training still uses TrashNet only.
+- [ ] Replace the original classification head with an editable six-class head; first train the head with the pretrained backbone frozen.
+- [ ] Optionally unfreeze selected backbone layers and fine-tune with a lower learning rate, handling BatchNormalization deliberately.
+- [ ] Use the selected model's required input size and preprocessing, avoiding double normalization of the current [0, 1] loader output.
+- [ ] Expose head size, dropout, learning rates, freeze/unfreeze policy, batch size, and epochs for manual changes and future W&B sweeps.
+- [ ] Compare validation macro-F1, per-class recall, training time, parameter count/model size, and inference latency against the custom baseline; document input sizes and compute budgets.
+- [ ] Keep the test set reserved until model/configuration selection is finished; preserve both model families and their reports.
+
+References: [Keras transfer learning guide](https://keras.io/guides/transfer_learning/), [MobileNet models](https://keras.io/api/applications/mobilenet/), and [EfficientNet models](https://keras.io/api/applications/efficientnet/).
 
 ## 4. Add W&B sweeps
 
@@ -67,10 +82,10 @@ Use validation/development data to tune thresholds and localization. Freeze sett
 
 ## 5. Package the model
 
-- [ ] Save the selected model as a `.keras` file.
-- [ ] Save class order, image size, color convention, normalization, training configuration, and any decision threshold alongside it.
+- [x] Save the selected model as a `.keras` file.
+- [x] Save class order, image size, color convention, normalization, training configuration, and any decision threshold alongside it.
 - [ ] Optionally version the model and metadata as a W&B artifact.
-- [ ] Reload the saved model and verify predictions match those produced before saving on the same image.
+- [x] Reload the saved model and verify predictions match those produced before saving on the same image.
 
 ## 6. Build the webcam application
 
@@ -108,4 +123,8 @@ Hardware inspection, project-local Python/environment setup, and TrashNet prepar
 
 All 2,527 original images are readable. Six exact duplicates with conflicting labels were excluded. The 2,521 usable images are split into 1,765 train / 378 validation / 378 test, with 25 perceptual-similarity pairs grouped to avoid cross-split leakage. A repeat preparation run produced an identical manifest. Class mappings, provenance, audit reports, shared RGB preprocessing, and training-only augmentation are prepared.
 
-Start with [the data-check notebook](../notebooks/01_data_check.ipynb). See [setup instructions](../README.md), [data audit](../data/README.md), [hardware report](hardware.json), and [environment verification](environment-check.json). Baseline CNN training, W&B sweeps, camera implementation, and acceptance-target evaluation remain to be done.
+The editable baseline CNN is implemented and its initial 10-epoch CPU run is complete. Epoch 10 was selected by validation macro-F1: accuracy 50.53%, macro-F1 0.4527. Trash recall is 1/20, so recognition needs improvement. The saved checkpoint, companion metadata, history, and plots are in `artifacts/baseline/` (ignored by Git). Four behavior checks, model save/reload equivalence, and full notebook execution passed.
+
+Use [the baseline notebook](../notebooks/02_cnn_baseline.ipynb), [model definition](../trashvision/model.py), [baseline config](../configs/baseline.json), and [results report](../reports/baseline.md). Class weighting, longer training, architecture/pooling changes, and a separate pretrained transfer-learning comparison are documented as future experiments; they have not been run. Test data remains reserved. W&B sweeps, camera implementation, and final acceptance-target evaluation remain to be done.
+
+The user changed the publication request to local commits only. Project sections are committed separately; no GitHub remote is configured and no push was performed.
