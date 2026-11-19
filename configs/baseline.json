@@ -1,0 +1,21 @@
+{
+  "conv_filters": [
+    8,
+    32
+  ],
+  "kernel_size": 5,
+  "dense_units": [
+    64,
+    32
+  ],
+  "dropout": 0.3,
+  "pooling": "flatten",
+  "activation": "relu",
+  "learning_rate": 0.001,
+  "batch_size": 16,
+  "epochs": 10,
+  "patience": 4,
+  "augment": true,
+  "class_weight": false,
+  "seed": 42
+}
