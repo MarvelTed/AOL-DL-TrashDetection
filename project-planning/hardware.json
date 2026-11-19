@@ -1,0 +1,28 @@
+{
+    "checked_date":  "2026-11-19",
+    "scope":  "Hardware visible to this Windows execution session; virtual display adapters suggest a virtualized session, not necessarily the physical laptop.",
+    "cpu":  {
+                "Name":  "11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz",
+                "NumberOfCores":  4,
+                "NumberOfLogicalProcessors":  8
+            },
+    "total_physical_memory_bytes":  5363355648,
+    "display_adapters":  [
+                             {
+                                 "Name":  "Microsoft Hyper-V Video",
+                                 "AdapterRAM":  null
+                             },
+                             {
+                                 "Name":  "Microsoft Remote Display Adapter",
+                                 "AdapterRAM":  null
+                             }
+                         ],
+    "nvidia_smi_found":  false,
+    "disk_free_bytes":  43812241408,
+    "chosen_runtime":  "Python 3.11, Keras 3, TensorFlow CPU",
+    "initial_batch_size":  16,
+    "initial_image_size":  [
+                               128,
+                               128
+                           ]
+}

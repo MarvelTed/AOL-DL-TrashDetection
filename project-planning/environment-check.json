@@ -1,0 +1,65 @@
+{
+  "python": "3.11.17",
+  "backend": "tensorflow",
+  "packages": {
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "opencv-python": "4.14.0.94",
+    "wandb": "0.31.0",
+    "ipykernel": "7.4.0",
+    "jupyterlab": "4.6.6",
+    "imagehash": "4.3.2"
+  },
+  "visible_gpus": [],
+  "batch_checks": {
+    "train": {
+      "shape": [
+        4,
+        128,
+        128,
+        3
+      ],
+      "labels": [
+        3,
+        2,
+        0,
+        5
+      ]
+    },
+    "val": {
+      "shape": [
+        4,
+        128,
+        128,
+        3
+      ],
+      "labels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "test": {
+      "shape": [
+        4,
+        128,
+        128,
+        3
+      ],
+      "labels": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "disposable_training_loss": 1.861708402633667,
+  "save_reload_predictions_match": true,
+  "note": "No baseline training or accuracy evaluation was performed; no W&B login/upload or webcam capture was attempted."
+}

@@ -1,0 +1,9 @@
+.venv/
+.tools/
+data/raw/
+data/reports/*.jpg
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+wandb/
+artifacts/
