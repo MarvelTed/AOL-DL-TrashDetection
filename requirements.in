@@ -10,3 +10,8 @@ wandb>=0.19,<1
 ipykernel>=6,<8
 jupyterlab>=4,<5
 imagehash>=4.3,<5
+
+# Local picture-upload API
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.20,<1
