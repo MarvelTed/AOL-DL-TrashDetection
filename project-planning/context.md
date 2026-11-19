@@ -10,6 +10,20 @@ The user authorized both EfficientNetB0 and MobileNetV3Small, then explicitly re
 
 Keep the six TrashNet classes, fixed split, custom-CNN reference, local training, editable settings, validation-only selection, held-out test reserve, and local-only Git publication decision. Dataset macro-F1/recall goals remain; camera localization/FPS/empty-scene targets no longer apply. A classifier without a background class cannot reliably establish that an unfamiliar picture contains trash.
 
+## Latest results and next steps (2026-11-19)
+
+| Model | Validation accuracy | Validation macro-F1 | Trash recall | Selected epoch |
+| --- | ---: | ---: | ---: | ---: |
+| Custom CNN | 50.53% | 0.4527 | 5.0% | 10 |
+| EfficientNetB0 | 91.80% | 0.9024 | 70.0% | 9 |
+| MobileNetV3Small | 86.51% | 0.8244 | 45.0% | 10 |
+
+These are validation/checkpoint-selection results on 378 images; the reserved 378-image test set and independent submitted pictures have not been evaluated. EfficientNetB0 remains the default local picture classifier. Preserve all three models and the current split. The full source of these figures is reports/transfer_comparison.json.
+
+The next model-development milestone is editable W&B sweeps, starting with the EfficientNet head and retaining custom-CNN and MobileNet support. Frontend integration can proceed against the existing POST /predict endpoint: add CORS for the actual frontend origin, send multipart field file, and display predictions/errors. CORS and frontend integration are pending; the endpoint itself is implemented and live-upload verified.
+
+After tuning, freeze the checkpoint/configuration, then evaluate the held-out test set and an independent picture set. Keep validation, test and real-picture results separate. No new dataset is needed just to replace video with picture input; adding categories or multi-object localization would be a separate scope change. No new training, API implementation or evaluation was performed as part of this checklist/results update.
+
 ## User intent and current authorization
 
 The user wants a picture-based trash classifier with editable local models and parameter sweeps. The original request used a webcam; the latest request explicitly replaces that with sending a picture for prediction. Preserve the model-control principles in `preprice3.ipynb` and sweep structure in `Sesi4_WandB_Image.ipynb`.
@@ -93,10 +107,10 @@ References: [Keras saving/loading](https://keras.io/guides/serialization_and_sav
 
 ## Constraints and open decisions
 
-- TrashNet's white background differs from real camera scenes; dataset accuracy does not establish real camera performance.
+- TrashNet's white backgrounds differ from submitted pictures; validation accuracy does not establish independent-picture performance.
 - Use independent submitted pictures for separate development and final evaluation; task-specific training still uses TrashNet only. Pretrained ImageNet weights supply prior initialization. Unrelated pictures can receive a material label because there is no background class.
 - Reserve unseen physical items and related picture sessions for final evaluation.
-- Local hardware training and picture-based prediction are confirmed; webcam use is superseded. Visible-session hardware has been recorded in `hardware.json`; the CPU backend was verified. The agreed numerical targets below remain to be assessed after baseline training.
+- Local hardware training and picture-based prediction are confirmed; webcam use is superseded. Visible-session hardware has been recorded in `hardware.json`; the CPU backend was verified. The retained dataset targets remain to be assessed on the held-out test set after final model selection.
 - Material classification does not automatically establish recyclability or disposal instructions; local disposal rules are outside the discussed scope.
 - A custom detector is possible but needs substantially more design and training work. A single-box model is an intermediate exercise, not a complete multi-object detector.
 
