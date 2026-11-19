@@ -25,7 +25,7 @@ No dataset change is required solely because inputs are pictures. More classes r
 
 All three results use the same **378 validation images** and fixed six-class mapping. Each run completed ten epochs; the selected epoch maximizes validation macro-F1. EfficientNetB0 is the current default. The **378-image test split has not been evaluated**.
 
-The custom CNN uses random initialization, 128px inputs, and fresh training augmentation each epoch. Pretrained models use ImageNet initialization, 224px inputs, frozen encoders, and one clean plus one fixed augmented view per training image. These results compare practical workflows; they are not a controlled architecture-only comparison. No real-data backbone fine-tuning or W&B sweep has been run.
+The custom CNN uses random initialization, 128px inputs, and fresh training augmentation each epoch. Pretrained models use ImageNet initialization, 224px inputs, frozen encoders, and one clean plus one fixed augmented view per training image. These results compare practical workflows; they are not a controlled architecture-only comparison. No real-data backbone fine-tuning has been run. The later 12-trial EfficientNet W&B head sweep is recorded below.
 
 Measured evidence: [comparison report](../reports/transfer_comparison.md), [comparison JSON](../reports/transfer_comparison.json), [custom CNN](../reports/baseline.json), [EfficientNetB0](../reports/efficientnetb0.json), and [MobileNetV3Small](../reports/mobilenetv3small.json).
 
@@ -40,7 +40,7 @@ Measured evidence: [comparison report](../reports/transfer_comparison.md), [comp
 - [x] Build configurable custom and pretrained classifiers, validation macro-F1 checkpoint selection, and early stopping.
 - [x] Implement optional fine-tuning and verify frozen BatchNormalization behavior with a tiny synthetic run.
 - [x] Save complete local models, companion metadata, training histories, learning curves and confusion matrices.
-- [x] Verify model save/reload prediction equivalence, ten focused checks, and executed notebooks.
+- [x] Verify save/reload prediction equivalence, executed notebooks and thirteen focused checks, including browser CORS, API schema and bundle protection.
 
 Physical-item/session IDs are unavailable in TrashNet. Hash/perceptual grouping reduces leakage risk but does not prove complete same-item separation. Review additional relationships if new evidence appears.
 
@@ -57,31 +57,37 @@ Physical-item/session IDs are unavailable in TrashNet. Hash/perceptual grouping 
 
 The backend predicts one category for the whole picture. It has no background/unknown class; a valid unrelated picture can still receive a material label. Scores are not calibrated probabilities of correctness.
 
-## Next 1: add user-controlled W&B sweeps
+## Completed: W&B sweep support and first online experiment
 
-This is the next model-development milestone from the original request. Keep the working EfficientNet checkpoint available while experimenting.
+Twelve EfficientNet head trials completed and synced to the saved W&B account. Best sweep macro-F1: 0.8983; original EfficientNet: 0.9024. Keep the original serving checkpoint. See [sweep results](../reports/wandb_sweep.md) and [how to run/inspect sweeps](../docs/sweeps.md).
 
-- [ ] Adapt the sweep pattern in `Sesi4_WandB_Image.ipynb` to the current Keras training functions.
-- [ ] Provide editable sweep configurations for the custom CNN, EfficientNetB0 and MobileNetV3Small; use architecture-appropriate parameters.
-- [ ] Start with a bounded EfficientNet head sweep of approximately 12 random trials, subject to CPU budget.
-- [ ] Sweep head learning rate, dense units, dropout, batch size, class weighting and epoch budget; retain custom convolution parameters for custom-CNN trials.
-- [ ] Create a fresh model/head and optimizer per trial and reuse the exact fixed split.
-- [ ] Reuse frozen feature caches only when backbone, weights, input size, preprocessing, training views, seed and manifest match; regenerate when those inputs change.
-- [ ] Maximize validation macro-F1 and log accuracy, loss, per-class recall, configuration, dataset identity and selected epoch.
-- [ ] Save each trial's best checkpoint and document project/login, launch and result-inspection commands.
-- [ ] Compare sweep winners against the recorded models without using test results to choose settings.
+- [x] Adapt the sweep pattern in `Sesi4_WandB_Image.ipynb` to the current Keras training functions.
+- [x] Provide editable sweep configurations for the custom CNN, EfficientNetB0 and MobileNetV3Small; use architecture-appropriate parameters.
+- [x] Start with a bounded EfficientNet head sweep of approximately 12 random trials, subject to CPU budget.
+- [x] Provide sweep controls for head learning rate, dense units, dropout, batch size, class weighting and epoch budget; the completed sweep varied the first five with a 15-epoch cap; retain custom convolution parameters for custom-CNN trials.
+- [x] Create a fresh model/head and optimizer per trial and reuse the exact fixed split.
+- [x] Reuse frozen feature caches only when backbone, weights, input size, preprocessing, training views, seed and manifest match; regenerate when those inputs change.
+- [x] Maximize validation macro-F1 and log accuracy, loss, per-class recall, configuration, dataset identity and selected epoch.
+- [x] Save each trial's best checkpoint and document project/login, launch and result-inspection commands.
+- [x] Compare sweep winners against the recorded models without using test results to choose settings.
 
-## Next 2: connect the frontend
+## Next: deploy and connect the frontend team
 
 The image endpoint already exists. Frontend integration can proceed using the current EfficientNetB0 artifact while model tuning continues.
 
-- [ ] Record the actual frontend origin(s) and add matching CORS configuration to the backend; CORS is not configured yet.
-- [ ] Verify browser preflight and image upload from the allowed frontend origin.
-- [ ] Send the selected picture with `FormData` under field `file`; let the browser set the multipart content type.
-- [ ] Display image preview, loading state, predicted material, model score and useful upload errors.
-- [ ] Verify the frontend/backend response contract, including the six class scores and score limitations.
+- [x] Configure CORS for Vite at http://localhost:5173 and http://127.0.0.1:5173, with production origins controlled by TRASHVISION_ALLOWED_ORIGINS.
+- [x] Verify CORS preflight and packaged-model uploads; repeat against the real deployed URL before handoff.
+- [x] Provide a framework-independent TypeScript FormData client and request/response/error contract for the frontend developers.
+- [ ] Frontend team: implement image preview, loading state, material/score display and upload-error handling.
+- [x] Define and export the typed response/OpenAPI contract, including all six scores and score limitations.
+- [x] Package the selected weights and metadata; add a Dockerfile and Linux-only inference lock.
+- [x] Write local, LAN, Docker, registry and Render instructions plus a frontend handoff.
+- [ ] On a machine with Docker, build/run the container and verify /health, /docs, POST /predict and CORS.
+- [ ] Publish the container to the chosen registry and deploy the service when ready; no public deployment has occurred.
+- [ ] Add the production frontend origin and give the team the real HTTPS backend base URL and [frontend contract](../docs/frontend-contract.md).
+- [ ] Verify a real frontend upload against that deployed URL.
 
-## Next 3: validate submitted pictures
+## Next: validate submitted pictures
 
 - [ ] Collect representative development pictures with one main item, varied backgrounds, lighting and viewpoints.
 - [ ] Label and keep a separate final picture-evaluation set with unseen physical items where possible.
@@ -89,7 +95,7 @@ The image endpoint already exists. Frontend integration can proceed using the cu
 - [ ] Record per-class errors, ambiguous/mixed-material items and unrelated-image behavior; do not claim unknown-object rejection from scores alone.
 - [ ] Measure complete upload/request-processing time separately from the warm processing timings already reported.
 
-## Next 4: freeze the model and perform final evaluation
+## Next: freeze the model and perform final evaluation
 
 - [ ] Finish any planned sweeps/fine-tuning and freeze the selected configuration and checkpoint.
 - [ ] Evaluate that model on the reserved test set after selection; report accuracy, macro-F1, per-class precision/recall/F1, support counts and a confusion matrix.
@@ -100,7 +106,8 @@ The image endpoint already exists. Frontend integration can proceed using the cu
 ## Later: package and publish
 
 - [ ] Optionally version selected models and metadata as W&B artifacts.
-- [ ] Document the final model, request contract, environment and reproducible frontend/backend use.
+- [x] Document the current model, typed request contract, environment, deployment and frontend usage.
+- [ ] Add the final deployed URL and any later model/test results to that documentation.
 - [ ] Deploy or publish to GitHub only when requested; no remote/public deployment is currently configured.
 
-Current state: three models trained, EfficientNetB0 selected, picture backend working. W&B sweeps, CORS/frontend integration, final test evaluation and independent-picture evaluation remain pending.
+Current state: three reference models trained; one 12-run online EfficientNet sweep completed; original EfficientNetB0 retained; Vite CORS and picture API verified; deployment bundle, Docker files and frontend handoff prepared. Container build/public deployment, actual frontend UI integration and final held-out/independent-picture evaluation remain pending.

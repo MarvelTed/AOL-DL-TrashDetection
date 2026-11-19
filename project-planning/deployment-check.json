@@ -1,0 +1,32 @@
+{
+  "checked_date": "2026-11-19",
+  "model": "efficientnetb0",
+  "live_http": true,
+  "health_status": 200,
+  "docs_status": 200,
+  "valid_upload_status": 200,
+  "invalid_file_status": 400,
+  "missing_file_status": 422,
+  "class_count": 6,
+  "sample_prediction": {
+    "label": "cardboard",
+    "score": 1.0,
+    "class_scores": {
+      "cardboard": 1.0,
+      "glass": 5.756293608005086e-15,
+      "metal": 2.3379329071662736e-13,
+      "paper": 7.769571791493846e-11,
+      "plastic": 7.938065894712298e-13,
+      "trash": 6.972330698906681e-12
+    },
+    "model": "efficientnetb0",
+    "elapsed_ms": 95.37130000535399,
+    "score_note": "Model scores are not calibrated probabilities of correctness."
+  },
+  "scope": "Operational HTTP check on one validation image, not a new accuracy evaluation.",
+  "server_stopped_after_check": true,
+  "cors_origin_verified": "http://localhost:5173",
+  "packaged_model_verified": true,
+  "container_built": false,
+  "publicly_deployed": false
+}
