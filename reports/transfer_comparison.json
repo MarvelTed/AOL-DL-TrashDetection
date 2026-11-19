@@ -1,0 +1,79 @@
+{
+  "recorded_date": "2026-11-19",
+  "selection_metric": "validation_macro_f1",
+  "selected_model": "efficientnetb0",
+  "models": [
+    {
+      "name": "custom_cnn",
+      "validation_accuracy": 0.5052910052910053,
+      "validation_macro_f1": 0.45268609048042463,
+      "validation_trash_recall": 0.05,
+      "validation_min_class_recall": 0.05,
+      "parameter_count": 1731750,
+      "image_size": 128,
+      "epochs_completed": 10,
+      "selected_epoch": 10,
+      "training_elapsed_seconds": 167.82219569999143,
+      "picture_processing": {
+        "median_ms": 5.459050022182055,
+        "p95_ms": 7.390085012593773,
+        "repetitions": 20,
+        "scope": "Warm picture decode, EXIF, RGB, resize and forward; excludes upload/network/startup. Same validation JPEG for all models."
+      },
+      "checkpoint_available": true,
+      "checkpoint_bytes": 20826363,
+      "checkpoint_sha256": "eaac5b633f5e90ada861f73dccfdb20c1cd6f9f9d76db388478b16ed7cc6d860",
+      "model_path": "artifacts/baseline/best.keras",
+      "test_set_evaluated": false
+    },
+    {
+      "name": "efficientnetb0",
+      "validation_accuracy": 0.917989417989418,
+      "validation_macro_f1": 0.902446516917212,
+      "validation_trash_recall": 0.7,
+      "validation_min_class_recall": 0.7,
+      "parameter_count": 4214313,
+      "image_size": 224,
+      "epochs_completed": 10,
+      "selected_epoch": 9,
+      "training_elapsed_seconds": 166.78743699999177,
+      "picture_processing": {
+        "median_ms": 38.51529999519698,
+        "p95_ms": 70.29675001103897,
+        "repetitions": 20,
+        "scope": "Warm picture decode, EXIF, RGB, resize and forward; excludes upload/network/startup. Same validation JPEG for all models."
+      },
+      "checkpoint_available": true,
+      "checkpoint_bytes": 19043642,
+      "checkpoint_sha256": "9c8d487aa5d2a921277514b9c8c59963de89370b9935cf3f2b6f5f92562808c3",
+      "model_path": "artifacts/transfer-comparison/efficientnetb0/best.keras",
+      "test_set_evaluated": false
+    },
+    {
+      "name": "mobilenetv3small",
+      "validation_accuracy": 0.8650793650793651,
+      "validation_macro_f1": 0.824427225324445,
+      "validation_trash_recall": 0.45,
+      "validation_min_class_recall": 0.45,
+      "parameter_count": 1013750,
+      "image_size": 224,
+      "epochs_completed": 10,
+      "selected_epoch": 10,
+      "training_elapsed_seconds": 71.18324489999213,
+      "picture_processing": {
+        "median_ms": 18.387149990303442,
+        "p95_ms": 23.163329988892656,
+        "repetitions": 20,
+        "scope": "Warm picture decode, EXIF, RGB, resize and forward; excludes upload/network/startup. Same validation JPEG for all models."
+      },
+      "checkpoint_available": true,
+      "checkpoint_bytes": 5243519,
+      "checkpoint_sha256": "9849ffb07849ece529c9f338b07da5762d86eae654f8aa4206d2ab029057afaa",
+      "model_path": "artifacts/transfer-comparison/mobilenetv3small/best.keras",
+      "test_set_evaluated": false
+    }
+  ],
+  "manifest_sha256": "3c6d2059881650e3c80f509afe86aa292d1bee83564bbfa70cf989a9bded33c1",
+  "scope": "Same classes/partitions. Custom CNN: random initialization, 128px, fresh augmentation each epoch. Pretrained: ImageNet, 224px, frozen encoder, clean plus one fixed augmented view per training image, editable head. Not a matched-budget or architecture-only ablation.",
+  "test_set_evaluated": false
+}

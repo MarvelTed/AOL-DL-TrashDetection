@@ -1,0 +1,219 @@
+{
+  "model_family": "mobilenetv3small",
+  "config": {
+    "backbone": "mobilenetv3small",
+    "image_size": 224,
+    "dense_units": [
+      128
+    ],
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "epochs": 10,
+    "patience": 4,
+    "feature_views": 2,
+    "class_weight": false,
+    "fine_tune_epochs": 0,
+    "fine_tune_layers": 20,
+    "fine_tune_learning_rate": 1e-05,
+    "seed": 42
+  },
+  "parameter_count": 1013750,
+  "trainable_parameters_at_selection": 74630,
+  "head_epochs_completed": 10,
+  "best_head_epoch": 10,
+  "best_stage": "frozen_head",
+  "validation": {
+    "samples": 378,
+    "accuracy": 0.8650793650793651,
+    "macro_f1": 0.824427225324445,
+    "weighted_f1": 0.8626308635313117,
+    "per_class": {
+      "cardboard": {
+        "precision": 0.9354838709677419,
+        "recall": 0.9354838709677419,
+        "f1-score": 0.9354838709677419,
+        "support": 62.0
+      },
+      "glass": {
+        "precision": 0.788235294117647,
+        "recall": 0.9178082191780822,
+        "f1-score": 0.8481012658227848,
+        "support": 73.0
+      },
+      "metal": {
+        "precision": 0.9107142857142857,
+        "recall": 0.8360655737704918,
+        "f1-score": 0.8717948717948718,
+        "support": 61.0
+      },
+      "paper": {
+        "precision": 0.9204545454545454,
+        "recall": 0.9,
+        "f1-score": 0.9101123595505618,
+        "support": 90.0
+      },
+      "plastic": {
+        "precision": 0.8243243243243243,
+        "recall": 0.8472222222222222,
+        "f1-score": 0.8356164383561644,
+        "support": 72.0
+      },
+      "trash": {
+        "precision": 0.6923076923076923,
+        "recall": 0.45,
+        "f1-score": 0.5454545454545454,
+        "support": 20.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        58,
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        67,
+        1,
+        0,
+        4,
+        1
+      ],
+      [
+        0,
+        8,
+        51,
+        1,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        2,
+        81,
+        2,
+        2
+      ],
+      [
+        0,
+        8,
+        1,
+        1,
+        61,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        6,
+        9
+      ]
+    ],
+    "class_names": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic",
+      "trash"
+    ],
+    "confusion_matrix_axes": "rows=actual, columns=predicted"
+  },
+  "history": {
+    "accuracy": [
+      0.7263455986976624,
+      0.8444759249687195,
+      0.8949008584022522,
+      0.9189801812171936,
+      0.9456090927124023,
+      0.9586402177810669,
+      0.9677053689956665,
+      0.9725212454795837,
+      0.976203978061676,
+      0.9892351031303406
+    ],
+    "loss": [
+      0.7807441353797913,
+      0.42770916223526,
+      0.3102327287197113,
+      0.23664632439613342,
+      0.17045491933822632,
+      0.13308075070381165,
+      0.11505946516990662,
+      0.09398389607667923,
+      0.08638570457696915,
+      0.05706688016653061
+    ],
+    "val_accuracy": [
+      0.7857142686843872,
+      0.8068783283233643,
+      0.8333333134651184,
+      0.8333333134651184,
+      0.8439153432846069,
+      0.8571428656578064,
+      0.8386243581771851,
+      0.8492063283920288,
+      0.8544973731040955,
+      0.8650793433189392
+    ],
+    "val_loss": [
+      0.5703016519546509,
+      0.47139766812324524,
+      0.46266788244247437,
+      0.3980465531349182,
+      0.3916146457195282,
+      0.4153786301612854,
+      0.4200403094291687,
+      0.41937464475631714,
+      0.42714133858680725,
+      0.4116508960723877
+    ],
+    "val_macro_f1": [
+      0.7123921559726832,
+      0.7653178605430545,
+      0.8002817914277004,
+      0.7874885408042299,
+      0.7949839312399726,
+      0.8109978503414982,
+      0.7994219229579094,
+      0.8038012579004499,
+      0.7987573444982586,
+      0.824427225324445
+    ]
+  },
+  "fine_tune_history": null,
+  "selection_metric": "val_macro_f1",
+  "extraction_seconds": 54.939690600003814,
+  "elapsed_seconds": 71.18324489999213,
+  "cached_train_rows": 3530,
+  "unique_training_images": 1765,
+  "feature_policy": "First training view clean; remaining views independently augmented once, then cached. Frozen encoder uses inference mode; validation is clean. Cached views do not change per epoch.",
+  "test_set_evaluated": false,
+  "save_reload_verified": true,
+  "batch_one_forward_latency_ms": {
+    "median": 13.906099993619137,
+    "p95": 44.303980012773565,
+    "repetitions": 20,
+    "scope": "Warm batch-one tf.function model forward only; excludes image decoding, resize and API."
+  },
+  "manifest_sha256": "3c6d2059881650e3c80f509afe86aa292d1bee83564bbfa70cf989a9bded33c1",
+  "dataset_archive_sha256": "0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2",
+  "versions": {
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1"
+  },
+  "scope": "Validation comparison using ImageNet initialization, 224px inputs and cached feature views; not controlled for pretraining, resolution or training budget versus the custom CNN.",
+  "checked_date": "2026-11-19",
+  "checkpoint_location": "artifacts/transfer-comparison/mobilenetv3small/best.keras",
+  "checkpoint_sha256": "9849ffb07849ece529c9f338b07da5762d86eae654f8aa4206d2ab029057afaa",
+  "selected_epoch": 10
+}

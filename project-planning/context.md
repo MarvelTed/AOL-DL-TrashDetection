@@ -4,11 +4,17 @@ Created: 2026-11-18
 
 Implementation checklist: [todolist.md](todolist.md).
 
+## Current scope (updated 2026-11-19)
+
+The user authorized both EfficientNetB0 and MobileNetV3Small, then explicitly replaced real-time webcam use with picture input: send a picture and predict its material. The active first version is single-image, single-main-item classification with a local file CLI and upload API. No webcam, moving box, foreground extraction, or continuous inference is required. The historical camera decisions below are superseded.
+
+Keep the six TrashNet classes, fixed split, custom-CNN reference, local training, editable settings, validation-only selection, held-out test reserve, and local-only Git publication decision. Dataset macro-F1/recall goals remain; camera localization/FPS/empty-scene targets no longer apply. A classifier without a background class cannot reliably establish that an unfamiliar picture contains trash.
+
 ## User intent and current authorization
 
-The user wants a camera-based trash recognition project with a model they can define and tweak themselves, like `preprice3.ipynb`, and parameter sweeps like `Sesi4_WandB_Image.ipynb`.
+The user wants a picture-based trash classifier with editable local models and parameter sweeps. The original request used a webcam; the latest request explicitly replaces that with sending a picture for prediction. Preserve the model-control principles in `preprice3.ipynb` and sweep structure in `Sesi4_WandB_Image.ipynb`.
 
-The initial exchange was explicitly a discussion. The follow-up requested saving the to-do list and context in a dedicated folder. On 2026-11-19, the user authorized hardware inspection, environment setup, and TrashNet preparation. Those setup tasks are complete. The user then authorized building the CNN baseline and requested separate Git commits. They subsequently changed GitHub publication to local commits only. The initial baseline has now been implemented and trained; camera implementation remains future work.
+The initial exchange was explicitly a discussion. The follow-up requested saving the to-do list and context in a dedicated folder. On 2026-11-19, the user authorized hardware inspection, environment setup, and TrashNet preparation. Those setup tasks are complete. The user then authorized building the CNN baseline and requested separate Git commits. They subsequently changed GitHub publication to local commits only. The initial baseline has now been implemented and trained; the camera implementation was later superseded by picture input.
 
 ## Existing notebooks inspected
 
@@ -32,7 +38,7 @@ Preserve the essence: personally define the layers, train the model, evaluate it
 
 Adapt the sweep structure to Keras to remain close to the rice notebook. The Iris model and joblib format are not the proposed neural-network deployment path.
 
-## Agreed first-version decisions
+## Historical first-version camera decisions (superseded)
 
 User-confirmed decisions:
 
@@ -61,22 +67,22 @@ Original TrashNet download: [dataset-resized.zip](https://github.com/garythung/t
 
 TrashNet and RealWaste provide image-level categories, not detector bounding-box labels. TACO supplies object annotations, but many categories have few examples and may need deliberate merging or exclusion. Published counts describe releases, not every future download. Verify actual downloaded contents, attribution, and licensing during preparation. Define consistent label mappings before combining datasets.
 
-## Proposed technical decisions
+## Technical decisions (adapted to picture input)
 
 - Use Keras and a manually defined CNN trained from random initial weights; pretrained weights are not required for the proposed baseline.
 - Start with RGB, 128 x 128 images and float32 normalization to [0, 1]. These are initial choices to evaluate.
 - Start with convolution/pooling blocks, Flatten, Dense, Dropout, and softmax.
 - Put model construction in `build_model(config, num_classes)` for manual editing and W&B sweeps.
-- Keep exactly the six dataset classes. No-object and uncertain are application states, not additional learned categories. Skip classifier predictions when localization finds no valid foreground. A confident softmax prediction cannot by itself establish that an object is trash.
+- Keep exactly the six dataset classes. Predict one material for a whole valid picture; there is no foreground gate or learned background/unknown class. A high score does not establish that an unfamiliar image contains trash.
 - Preserve a fixed class mapping and data split manifest. Keep duplicates, related physical objects, and capture sessions together to prevent leakage.
 - Use validation data for sweeps, early stopping, checkpoint selection, and threshold choice. Keep test data for final evaluation.
 - Start with about 12 random sweep trials and optimize validation macro-F1; inspect per-class precision/recall and confusion matrices as well as accuracy.
 - Save the selected model as `.keras`, alongside class mapping and preprocessing metadata; optionally use W&B model artifacts.
-- Load the model once in an OpenCV camera application. Predict using trained weights without retraining on each frame.
-- Match color, size, normalization, and batch dimension to training; evaluate the effect of foreground cropping because the training images and camera crops may differ.
-- Smooth predictions over several frames and choose uncertainty thresholds using validation examples. Softmax confidence alone does not reliably identify unfamiliar objects.
+- Load a local model once in the picture-upload API, or once per file CLI invocation. Predict using saved weights without retraining per request.
+- Decode the submitted image, honor EXIF orientation, convert to RGB, resize with TensorFlow bilinear interpolation to the model metadata size, normalize to [0, 1], and add the batch dimension. There is no foreground crop in the picture workflow.
+- Each picture is analyzed independently. Return all six model scores, explaining that they are not calibrated correctness probabilities; no confidence threshold is claimed to recognize unfamiliar objects.
 
-## Camera pipeline
+## Historical camera pipeline (superseded by picture input)
 
 ```text
 Webcam frame -> foreground localization -> object crop -> RGB -> resize -> normalize
@@ -88,13 +94,13 @@ References: [Keras saving/loading](https://keras.io/guides/serialization_and_sav
 ## Constraints and open decisions
 
 - TrashNet's white background differs from real camera scenes; dataset accuracy does not establish real camera performance.
-- Use camera captures for separate development and final evaluation, including empty scenes and non-trash objects. Under the dataset-only training scope, camera captures are not classifier training data. The earlier suggestion to retrain on locally collected images is deferred unless the user changes that scope.
-- Reserve unseen physical items and recording sessions for final evaluation.
-- Local hardware training and laptop webcam use are confirmed. Visible-session hardware has been recorded in `hardware.json`; the CPU backend was verified. The agreed numerical targets below remain to be assessed after baseline training.
+- Use independent submitted pictures for separate development and final evaluation; task-specific training still uses TrashNet only. Pretrained ImageNet weights supply prior initialization. Unrelated pictures can receive a material label because there is no background class.
+- Reserve unseen physical items and related picture sessions for final evaluation.
+- Local hardware training and picture-based prediction are confirmed; webcam use is superseded. Visible-session hardware has been recorded in `hardware.json`; the CPU backend was verified. The agreed numerical targets below remain to be assessed after baseline training.
 - Material classification does not automatically establish recyclability or disposal instructions; local disposal rules are outside the discussed scope.
 - A custom detector is possible but needs substantially more design and training work. A single-box model is an intermediate exercise, not a complete multi-object detector.
 
-## Agreed acceptance targets
+## Historical acceptance targets (camera-specific rows superseded)
 
 The user accepted these initial targets with the first-version plan. They are goals, not measured performance. The same criteria and protocol are recorded in the checklist.
 
@@ -134,13 +140,13 @@ Use fixed dataset partitions and validation/development sessions for all tuning.
 - `scripts/train_baseline.py` supports configurable JSON, epoch override, and a fresh output directory. Default outputs are timestamped. No W&B login/upload occurs.
 - `notebooks/02_cnn_baseline.ipynb` shows editable configuration, the shared model source, model summary, optional fresh training, validation metrics/plots, and saved-model predictions. Training is disabled by default for inspection; enable `RUN_TRAINING` for a new run. Restart the notebook kernel after editing Python modules.
 - Four focused checks passed: macro-F1 including a completely missed class, a custom architecture's probability output, invalid configuration rejection, and existing-output protection. Full notebook execution and saved-model prediction equivalence also passed.
-- Next experiments identified from validation findings: training-only class weights, a longer budget with early stopping, architecture/dropout/augmentation comparisons, and Flatten versus global average pooling. No additional experiment or sweep has been run.
+- Next experiments identified from validation findings: training-only class weights, a longer budget with early stopping, architecture/dropout/augmentation comparisons, and Flatten versus global average pooling. Those custom-CNN experiments have not been run. The pretrained comparison is now completed separately below.
 
-## Future comparison requested by the user: transfer learning
+## Transfer-learning comparison authorized by the user
 
-After the custom CNN baseline, the user wants to try the common alternative of reusing a pretrained model. They explicitly requested recording the idea first; no transfer-learning implementation or pretrained-weight download is authorized for the current baseline task.
+After the custom CNN baseline, the user wants to try the common alternative of reusing a pretrained model. They initially requested recording the idea and then explicitly authorized using both EfficientNetB0 and MobileNetV3Small. Downloading pretrained weights and training the comparison are now in scope.
 
-Plan a separate Keras classifier using MobileNetV3Small, with EfficientNetB0 as another comparison candidate. These are existing CNN architectures that can reuse ImageNet-pretrained features. Replace the original head with a six-class TrashNet head, train the head while the backbone is frozen, then optionally fine-tune selected layers with a lower learning rate. Keep manual control of head architecture, dropout, optimizer settings, training budget, and which layers train; add these to later W&B sweeps.
+Implement separate Keras classifiers using both EfficientNetB0 and MobileNetV3Small, preserving the custom baseline. These are existing CNN architectures that can reuse ImageNet-pretrained features. Replace the original head with a six-class TrashNet head, train the head while the backbone is frozen, then optionally fine-tune selected layers with a lower learning rate. Keep manual control of head architecture, dropout, optimizer settings, training budget, and which layers train; add these to later W&B sweeps.
 
 Use the same fixed split, class mapping, and validation-only selection. Apply each model's documented input preprocessing and input size; the baseline loader produces [0, 1] floats, so account for any preprocessing built into the pretrained application model. Avoid double rescaling. Fine-tuning data remains TrashNet; pretrained initialization itself comes from prior ImageNet training.
 
@@ -152,6 +158,20 @@ References: [Keras transfer learning](https://keras.io/guides/transfer_learning/
 
 The user initially requested GitHub publication in sections, then explicitly changed the request to local commits only because the branch has not been published. There is no remote configured. Keep commits local unless the user later requests publication and supplies or configures a destination.
 
+## Pretrained classifiers and picture workflow completed (2026-11-19)
+
+- Added EfficientNetB0 and MobileNetV3Small using ImageNet weights downloaded to `.tools/keras/`. Configurations expose the editable head, dropout, learning rates, image size, batches, epoch budgets, seeded cached views, class weighting, and optional fine-tuning.
+- Both use 224 x 224 RGB inputs and preserve the six-class mapping and exact manifest used by the custom baseline. The loader still defaults to 128px for the custom CNN. Saved pretrained models accept [0, 1] floats and contain Rescaling(255) before their built-in preprocessing, avoiding double normalization.
+- For the measured runs, frozen encoders extracted one clean and one seeded augmented view of each of 1,765 training images (3,530 feature rows) and clean features for 378 validation images. Views remain fixed across head-training epochs. Heads are Dense(128, ReLU), Dropout(0.3), six-class softmax; Adam at 0.001, batch size 16, seed 42, ten head epochs, no class weights, no backbone fine-tuning.
+- EfficientNetB0: best head epoch 9, validation accuracy 0.917989 / macro-F1 0.902447 / trash recall 0.70 (14/20), 4,214,313 parameters with 164,742 head parameters trainable. MobileNetV3Small: best head epoch 10, accuracy 0.865079 / macro-F1 0.824427 / trash recall 0.45 (9/20), 1,013,750 parameters with 74,630 trainable.
+- Validation macro-F1 selects EfficientNetB0 for the picture API. The selected pointer is local at `artifacts/selected_model.json`; full checkpoints and metadata are under `artifacts/transfer-comparison/<backbone>/`. The custom baseline is preserved. No test-set model evaluation has occurred.
+- Comparison reports are `reports/transfer_comparison.md`/`.json`, individual metrics and plots. Warm picture-processing measurements include decoding/orientation/RGB/resize/forward on the same validation JPEG, after startup; they exclude network/upload and are not video benchmarks. Inputs, pretraining, augmentation policy and budgets differ from the custom baseline, so this is not a controlled architecture-only ablation.
+- Optional fine-tuning is implemented: unfreeze the configured last backbone layers, keep BatchNormalization frozen and in inference mode, compile at a lower learning rate, and retain the frozen checkpoint unless validation macro-F1 improves. A separate tiny synthetic/random-weight check exercised this path; it is not a TrashNet fine-tuning experiment or accuracy result.
+- `trashvision/predict.py` implements shared single-image preprocessing and model inference. `scripts/predict_image.py` predicts a local file. `scripts/serve_images.py` starts a local FastAPI upload endpoint at 127.0.0.1:8000; `/docs` provides file upload, `/health` reports readiness, and `POST /predict` accepts multipart field `file`.
+- JPEG/PNG/WebP are supported up to 10 MiB and 25 megapixels. EXIF orientation is honored, alpha/grayscale inputs become RGB, and model metadata controls size/class order. The response includes material label, top score, all six scores, model name and observed processing time. No box, segmentation or multi-object output is promised. Model scores are not calibrated correctness probabilities.
+- `notebooks/03_transfer_and_pictures.ipynb` exposes configurations and model source, optional training, comparison and picture prediction. It executed without retraining. Nine baseline/preprocessing/export/upload checks plus one optional-fine-tuning integration check passed. A real local HTTP request loaded the selected EfficientNet model and verified successful upload, docs/health, invalid file and missing file responses; the temporary server was stopped. Evidence: `picture-api-check.json`.
+- API dependencies (FastAPI, Uvicorn and python-multipart) are recorded in requirements.in and the frozen Windows requirements.txt. No external image-analysis API is used, no public deployment or GitHub publication occurred, and all model/feature/pretrained-weight files remain ignored by Git.
+
 ## Handoff status
 
-The editable baseline and its first training run are complete. The user requested noting a future transfer-learning comparison after the custom baseline. That comparison and W&B sweeps remain planned; both must preserve the fixed split and validation-only selection workflow. Camera implementation and final test/camera acceptance evaluation remain outstanding. Original notebooks remain preserved.
+Picture-based prediction and both pretrained classifiers are complete and locally usable. Start `scripts/serve_images.py`, open its `/docs`, and upload a picture, or use `scripts/predict_image.py` with a file. The default is EfficientNetB0, chosen on validation macro-F1. Further tuning and W&B sweeps remain optional next work. Final held-out test and independent-picture evaluation remain outstanding; do not claim final acceptance based on the validation comparison. Continue using separate local commits and preserve the original/custom model work.

@@ -6,27 +6,26 @@ Project background: [context.md](context.md).
 
 ## 1. Define the first version
 
-- [x] Use a laptop webcam and recognize one object at a time.
+- [x] Accept an individual picture and predict the material of one main item; this supersedes laptop-webcam input.
 - [x] Keep the dataset's six classes: cardboard, glass, metal, paper, plastic, and trash. Do not add a background training class.
 - [x] Train on the user's own hardware for now; deployment is deferred.
 - [x] Record CPU, GPU, available memory, and backend compatibility before configuring training.
-- [x] Use a square box that follows the detected object.
-- [x] Adopt a stationary camera and controlled background with foreground extraction, then classify a square object crop using the custom CNN.
+- [x] Return the predicted material and six class scores for the supplied picture.
+- [x] Remove webcam capture, foreground extraction, and moving-box display from the current scope.
 - [x] Agree on the initial acceptance targets below. The user accepted the first-version plan.
 - [ ] Measure the baseline against the agreed targets and report gaps; changes to targets or scope require an explicit decision.
 
-### Agreed acceptance targets
+### Acceptance targets after the switch to pictures
 
 | Measure | Initial target | Evaluation |
 | --- | --- | --- |
 | Dataset macro-F1 | At least 0.80 | Selected model on the held-out test split; each of the six classes contributes equally. |
 | Per-class recall | At least 0.70 for every class | Report per-class test counts and the confusion matrix, especially for the small trash class. |
-| Camera recognition | At least 80% correct over 120 independent presentations, 20 per class | Record one result after a fixed 1-second settling interval per presentation; missing boxes and uncertain results count as incorrect. Use varied physical items and report per-class counts. |
-| Object localization | At least 90% of the 120 presentations have a localization rectangle with IoU at least 0.50 | Compare the tight rectangle before square padding against a manually marked evaluation box. Square padding is only a display/crop choice. |
-| Empty-scene behavior | No material label in at least 19 of 20 independent 3-second empty-scene trials | Any material label during a trial counts as a failure. Suppress classification when there is no valid foreground candidate. |
-| Camera responsiveness | At least 5 completed predictions per second and 95th-percentile frame-to-result latency at most 200 ms | Measure the full crop/preprocess/localization/inference/display path over 60 seconds after warm-up on the user's hardware. |
+| Picture input/output | Accept JPEG, PNG and WebP and return a material label plus six scores | Check complete upload/prediction requests, image orientation, RGB conversion, and invalid-file handling. |
 
-Use validation/development data to tune thresholds and localization. Freeze settings before final evaluation. Webcam images and manually marked boxes are evaluation-only under the dataset-only training scope. Keep development and final camera sessions separate. A passing result applies to the controlled setup; it does not establish outdoor or arbitrary-scene performance.
+The agreed dataset macro-F1 and per-class recall goals remain. Earlier camera recognition, localization, empty-scene gating and frames-per-second criteria are superseded by the user's picture-input request. There is no no-object/background training class; a readable non-trash image can still receive a material prediction. Scores do not prove that the picture contains a supported waste item.
+
+Use validation data to select models/settings; keep test data reserved until selection is finished. Evaluate submitted pictures with one main item separately before claiming performance outside TrashNet. Report picture-processing latency as an observation rather than enforcing the removed real-time target.
 
 ## 2. Prepare data and environment
 
@@ -35,11 +34,11 @@ Use validation/development data to tune thresholds and localization. Freeze sett
 - [x] Record source, attribution, license, and actual class counts for the downloaded release.
 - [x] Inspect corrupted images, inconsistent labels, duplicates, and class imbalance.
 - [x] Prepare classifier data using only the six selected dataset classes.
-- [ ] Prepare separate empty-scene and non-trash camera evaluation trials without adding training classes.
+- [ ] Prepare independent submitted-picture evaluation examples with one main item; retain the same six training classes.
 - [x] Save a deterministic class-to-index mapping rather than relying on directory enumeration order.
 - [x] Create a fixed, approximately 70/15/15 train/validation/test split, stratified where possible.
 - [x] Exclude conflicting exact duplicates and keep exact/perceptual duplicate groups together in one split; verify no hash/group overlap across splits.
-- [ ] Review any further same-item relationships before baseline training where identifiable. TrashNet lacks physical-item/session IDs, so complete same-item separation cannot be guaranteed; keep future adjacent camera frames together.
+- [ ] Review further same-item relationships if new evidence becomes available. TrashNet lacks physical-item/session IDs, so complete same-item separation cannot be guaranteed; keep future related pictures together if more data is introduced.
 - [x] Save a split manifest and random seed for reuse in every sweep trial.
 - [x] Start with RGB images at 128 x 128, converted to float32 and normalized to [0, 1].
 - [x] Apply augmentation only to training data and inspect sample images and labels.
@@ -55,18 +54,18 @@ Use validation/development data to tune thresholds and localization. Freeze sett
 - [x] Inspect learning curves, validation macro-F1, per-class precision/recall, and a confusion matrix.
 - [x] Use validation findings to decide whether to change augmentation, class weighting, architecture, or pooling.
 
-## 3a. Planned comparison: transfer learning
+## 3a. Transfer-learning comparison
 
-The user requested noting this for implementation after the custom CNN baseline. Do not replace the custom baseline or start this work as part of the current baseline task.
+The user subsequently authorized both EfficientNetB0 and MobileNetV3Small. Keep the custom baseline as the reference and train each pretrained classifier on the same fixed split.
 
-- [ ] Add a separate pretrained-classifier experiment, starting with MobileNetV3Small; optionally compare EfficientNetB0.
-- [ ] Reuse the fixed TrashNet split and six-class mapping. ImageNet-pretrained weights provide initialization; task-specific training still uses TrashNet only.
-- [ ] Replace the original classification head with an editable six-class head; first train the head with the pretrained backbone frozen.
-- [ ] Optionally unfreeze selected backbone layers and fine-tune with a lower learning rate, handling BatchNormalization deliberately.
-- [ ] Use the selected model's required input size and preprocessing, avoiding double normalization of the current [0, 1] loader output.
-- [ ] Expose head size, dropout, learning rates, freeze/unfreeze policy, batch size, and epochs for manual changes and future W&B sweeps.
-- [ ] Compare validation macro-F1, per-class recall, training time, parameter count/model size, and inference latency against the custom baseline; document input sizes and compute budgets.
-- [ ] Keep the test set reserved until model/configuration selection is finished; preserve both model families and their reports.
+- [x] Implement separate EfficientNetB0 and MobileNetV3Small classifiers with editable configurations.
+- [x] Reuse the fixed TrashNet split and six-class mapping. ImageNet-pretrained weights provide initialization; task-specific training still uses TrashNet only.
+- [x] Replace the original classification head with an editable six-class head; first train the head with the pretrained backbone frozen.
+- [x] Implement optional lower-learning-rate fine-tuning of the last backbone layers, keeping BatchNormalization frozen; verify this on a tiny synthetic run. The measured pretrained comparison uses frozen backbones only.
+- [x] Use the selected model's required input size and preprocessing, avoiding double normalization of the current [0, 1] loader output.
+- [x] Expose head size, dropout, learning rates, fine-tuning policy, batch size, epoch budgets and cached training views in configuration for manual changes and future W&B sweeps.
+- [x] Compare validation macro-F1, per-class recall, training time, parameter count/model size, and warm picture-processing latency against the custom baseline; document input sizes and compute budgets.
+- [x] Preserve all three model families and comparison reports; test data has not been evaluated and stays reserved until final configuration selection.
 
 References: [Keras transfer learning guide](https://keras.io/guides/transfer_learning/), [MobileNet models](https://keras.io/api/applications/mobilenet/), and [EfficientNet models](https://keras.io/api/applications/efficientnet/).
 
@@ -87,35 +86,34 @@ References: [Keras transfer learning guide](https://keras.io/guides/transfer_lea
 - [ ] Optionally version the model and metadata as a W&B artifact.
 - [x] Reload the saved model and verify predictions match those produced before saving on the same image.
 
-## 6. Build the webcam application
+## 6. Build picture-based prediction
 
-- [ ] Create a local OpenCV application that loads the model once at startup.
-- [ ] Open the webcam, handle frame-read failures, and release camera resources on exit.
-- [ ] Implement and evaluate single-object foreground extraction for a stationary camera and controlled background. Capture an empty-background reference and prevent a stationary item from being absorbed into it; provide a reset action.
-- [ ] Convert BGR to RGB and match training resize, normalization, and batching exactly.
-- [ ] Derive a tight rectangle from the foreground candidate, pad to a square around the object, and handle frame edges. Display the square, one of the six material labels, and the model score. Display no-object or uncertain as application states, not extra learned classes.
-- [ ] Choose any rejection threshold using validation examples; do not treat softmax scores as guaranteed correctness.
-- [ ] Smooth predictions across a short sequence of frames to reduce flicker.
-- [ ] Measure end-to-end latency and adjust image size or inference frequency if necessary.
+- [x] Implement a shared predictor that loads a local model once and validates its companion class/preprocessing metadata.
+- [x] Decode JPEG/PNG/WebP, honor EXIF orientation, convert to RGB, and match the selected model's resize/normalization.
+- [x] Add a file-prediction CLI and a local multipart image-upload API with interactive upload documentation.
+- [x] Return a label, top score, all six class scores, model name and observed processing time.
+- [x] Handle unreadable images, missing uploads and configured file-size/pixel limits; explain that scores are not calibrated correctness probabilities.
+- [x] Select EfficientNetB0 using validation macro-F1 and verify that exact artifact through a real local HTTP image upload.
+- [x] Document picture-file and upload commands; verify health/docs endpoints, a successful upload, and invalid/missing-file responses on a temporary local server.
 
-## 7. Validate the dataset-only model with the camera
+## 7. Validate picture-based use
 
-- [ ] Prepare separate camera development and final evaluation sessions across lighting, angles, distances, and physical items, within the controlled-background scope. Do not add camera images to training under the current scope.
-- [ ] Reserve unseen physical objects and recording sessions for final camera evaluation.
-- [ ] Review camera errors and tune preprocessing, localization, and thresholds using development sessions. Keep classifier training restricted to the dataset and final camera sessions held out.
-- [ ] Evaluate per-class results, empty-scene false predictions, uncertainty behavior, stability, and latency against the acceptance targets.
-- [ ] Document setup, training, sweeps, model loading, camera usage, limitations, and reproducible results.
+- [ ] Evaluate independent submitted pictures across lighting, viewpoint, distance, and backgrounds, with one main item per picture.
+- [ ] Keep examples used for development separate from final evaluation; retain dataset-only task-specific training.
+- [ ] Record out-of-domain and ambiguous-material limitations; do not add classes or claim no-object recognition through confidence alone.
+- [ ] After model/configuration selection is finished, evaluate the reserved test split against the retained dataset targets.
+- [x] Document observed warm picture-processing time, per-class validation errors and reproducible setup/use instructions. Independent-picture accuracy evaluation remains pending.
 
 ## 8. Optional extension: learned localization and multiple objects
 
-Start this phase if controlled-background localization is insufficient or multiple objects become part of the scope. TrashNet supplies no bounding-box labels, so a learned localizer requires an annotated dataset such as TACO or a future scope change to add annotations. Align any new dataset taxonomy deliberately.
+This is outside the current picture-classification scope. Start it only if the user later requests object locations or multiple objects in an image. TrashNet supplies no bounding-box labels, so a learned localizer requires an annotated dataset such as TACO or a future scope change to add annotations. Align any new dataset taxonomy deliberately.
 
 - [ ] Obtain [TACO](https://github.com/pedropro/TACO), inspect COCO annotations, and define the target categories.
 - [ ] Document any merging or exclusion of sparsely represented categories.
-- [ ] Annotate bounding boxes for images from the intended camera environment.
+- [ ] Annotate bounding boxes for pictures from the intended use environment.
 - [ ] As an intermediate exercise, build a custom class-plus-single-box model with classification and localization losses.
 - [ ] For multiple objects, design prediction heads, target assignment, losses, and duplicate-box filtering for the chosen detector.
-- [ ] Sweep detector parameters and evaluate detection precision/recall, mAP, and camera latency.
+- [ ] Sweep detector parameters and evaluate detection precision/recall, mAP, and per-picture latency.
 
 ## Current status
 
@@ -125,6 +123,10 @@ All 2,527 original images are readable. Six exact duplicates with conflicting la
 
 The editable baseline CNN is implemented and its initial 10-epoch CPU run is complete. Epoch 10 was selected by validation macro-F1: accuracy 50.53%, macro-F1 0.4527. Trash recall is 1/20, so recognition needs improvement. The saved checkpoint, companion metadata, history, and plots are in `artifacts/baseline/` (ignored by Git). Four behavior checks, model save/reload equivalence, and full notebook execution passed.
 
-Use [the baseline notebook](../notebooks/02_cnn_baseline.ipynb), [model definition](../trashvision/model.py), [baseline config](../configs/baseline.json), and [results report](../reports/baseline.md). Class weighting, longer training, architecture/pooling changes, and a separate pretrained transfer-learning comparison are documented as future experiments; they have not been run. Test data remains reserved. W&B sweeps, camera implementation, and final acceptance-target evaluation remain to be done.
+The pretrained comparison and picture workflow are complete. EfficientNetB0: 91.80% validation accuracy / 0.9024 macro-F1, best head epoch 9. MobileNetV3Small: 86.51% / 0.8244, best head epoch 10. Both trained frozen heads for ten epochs at 224px using the same manifest. EfficientNetB0 is the default local artifact. The custom baseline remains available.
+
+Use [the picture notebook](../notebooks/03_transfer_and_pictures.ipynb), [transfer configs](../configs/efficientnetb0.json), [comparison report](../reports/transfer_comparison.md), and [README upload/file instructions](../README.md). Ten focused checks passed, the notebook executed, and a real local server request used the selected EfficientNet model; see [picture-api-check.json](picture-api-check.json). Model binaries, pretrained downloads and feature caches stay local and ignored by Git.
+
+W&B sweeps, any further tuning, and final held-out/independent-picture evaluation remain outstanding. Validation results do not establish final test or real-picture performance. Real-time camera work is superseded by the user's picture-input request.
 
 The user changed the publication request to local commits only. Project sections are committed separately; no GitHub remote is configured and no push was performed.

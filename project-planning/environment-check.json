@@ -12,7 +12,10 @@
     "wandb": "0.31.0",
     "ipykernel": "7.4.0",
     "jupyterlab": "4.6.6",
-    "imagehash": "4.3.2"
+    "imagehash": "4.3.2",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "python-multipart": "0.0.34"
   },
   "visible_gpus": [],
   "batch_checks": {
@@ -61,5 +64,6 @@
   },
   "disposable_training_loss": 1.861708402633667,
   "save_reload_predictions_match": true,
-  "note": "No baseline training or accuracy evaluation was performed; no W&B login/upload or webcam capture was attempted."
+  "note": "Original setup smoke check, before baseline/transfer training and picture inference were added. Later checks are documented in subsequent_checks.",
+  "subsequent_checks": "Transfer/export and picture workflow verified separately; see picture-api-check.json and reports/transfer_comparison.json."
 }
