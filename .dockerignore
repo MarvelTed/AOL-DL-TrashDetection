@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!requirements-api.txt
+!trashvision/
+!trashvision/*.py
+!scripts/
+!scripts/serve_images.py
+!deployment/
+!deployment/model/
+!deployment/model/model.keras
+!deployment/model/metadata.json

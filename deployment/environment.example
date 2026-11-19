@@ -1,0 +1,5 @@
+# Local Vite frontend defaults; replace with the team's actual HTTPS frontend origin in production.
+TRASHVISION_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+# Docker sets this model path. For a native Python process, use its real filesystem path.
+TRASHVISION_MODEL=/app/model/model.keras
+PORT=8000
