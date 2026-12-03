@@ -2,7 +2,41 @@
 
 API contract version: 1.0.0. Updated: 2026-11-29.
 
-The frontend and backend run on the **same computer**. The frontend uses Vite on port **5173**; the backend runs on **8000**. The backend owns the saved model, image preprocessing and inference. The frontend captures/selects a picture, uploads it, and displays the returned JSON.
+The backend runs on **8000**. The backend owns the saved model, image preprocessing and inference. A frontend captures/selects a picture, uploads it, and displays the returned JSON. The browser examples below assume Vite on port **5173**.
+
+This repository now includes a Flutter camera client in [frontend/](../frontend/). See [Flutter client](#flutter-client) below for its setup and platform-specific API URLs. The Vite examples below remain applicable to browser clients; native Flutter clients do not use browser CORS.
+
+## Flutter client
+
+The Flutter app captures one still image and sends it to `POST /predict`. Start
+the API from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/serve_images.py --host 127.0.0.1 --port 8000
+```
+
+In another terminal, launch the app from `frontend/`. For an Android emulator,
+point it at the host computer using `10.0.2.2`:
+
+```powershell
+Set-Location frontend
+flutter pub get
+flutter run --dart-define=TRASHVISION_API_BASE_URL=http://10.0.2.2:8000
+```
+
+The app's default API URL is `http://127.0.0.1:8000`, suitable when it runs
+directly on the same computer. For a physical device, make the API reachable
+on the trusted local network and provide the computer's LAN address:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/serve_images.py --host 0.0.0.0 --port 8000
+Set-Location frontend
+flutter run --dart-define=TRASHVISION_API_BASE_URL=http://192.168.1.10:8000
+```
+
+Replace `192.168.1.10` with the computer's actual LAN address. The app reads
+`TRASHVISION_API_BASE_URL` at build/run time. Do not expose the development API
+to an untrusted network.
 
 ## Start the backend using the project environment
 

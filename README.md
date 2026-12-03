@@ -98,7 +98,7 @@ The inspected Windows session exposes four CPU cores/eight threads, about 4.5-5 
 
 Checks cover custom baseline metrics/configuration, existing-output protection, pretrained preprocessing/export, default and 224px loading, EXIF/RGB handling, and real-model upload/error responses. Model save/reload and live local HTTP checks supplement these tests.
 
-Project decisions: [context](project-planning/context.md) and [to-do list](project-planning/todolist.md). Commits stay local; GitHub publication remains deferred. A 12-trial W&B EfficientNet sweep is complete; the original model remains selected. Container/public deployment, actual frontend integration and final test/independent-picture evaluation remain pending.
+Project decisions: [context](project-planning/context.md) and [to-do list](project-planning/todolist.md). A 12-trial W&B EfficientNet sweep is complete; the original model remains selected. Container/public deployment and final test/independent-picture evaluation remain pending. The Flutter frontend is included but requires a running API; no public service has been deployed.
 
 ## W&B, frontend handoff and deployment
 
@@ -106,5 +106,7 @@ Project decisions: [context](project-planning/context.md) and [to-do list](proje
 - [How to run your own sweeps](docs/sweeps.md): editable spaces and commands for EfficientNet, MobileNet and the custom CNN.
 - [Open the endpoint and deploy it](docs/deployment.md): local/LAN use, model packaging, Docker and a prebuilt-image Render deployment route.
 - [Frontend contract](docs/frontend-contract.md), [TypeScript client](docs/frontend-client.ts), [OpenAPI](deployment/openapi.json): share with the frontend team and supply the real deployed base URL.
+
+The camera-based Flutter client is in `frontend/`. Its API setup and Android emulator/LAN connection instructions are in the [Flutter client section of the frontend contract](docs/frontend-contract.md#flutter-client).
 
 CORS now allows Vite on localhost:5173 and 127.0.0.1:5173; configure production origins with TRASHVISION_ALLOWED_ORIGINS. The packaged model/API was tested natively. Docker is unavailable here, so the container has not been built and no public service has been deployed.
