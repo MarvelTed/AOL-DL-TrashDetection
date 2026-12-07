@@ -15,18 +15,19 @@ the API from the repository root:
 .\.venv\Scripts\python.exe scripts/serve_images.py --host 127.0.0.1 --port 8000
 ```
 
-In another terminal, launch the app from `frontend/`. For an Android emulator,
-point it at the host computer using `10.0.2.2`:
+In another terminal, launch the app from `frontend/`. The app automatically
+uses `10.0.2.2` when running on an Android emulator, so you can launch it
+without an extra URL setting:
 
 ```powershell
 Set-Location frontend
 flutter pub get
-flutter run --dart-define=TRASHVISION_API_BASE_URL=http://10.0.2.2:8000
+flutter run
 ```
 
-The app's default API URL is `http://127.0.0.1:8000`, suitable when it runs
-directly on the same computer. For a physical device, make the API reachable
-on the trusted local network and provide the computer's LAN address:
+Other platforms default to `http://127.0.0.1:8000`. For a physical Android
+device, make the API reachable on the trusted local network and provide the
+computer's LAN address:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/serve_images.py --host 0.0.0.0 --port 8000
