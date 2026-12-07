@@ -1,11 +1,11 @@
 {
-    "name": "flutter_application_2",
-    "short_name": "flutter_application_2",
+    "name": "TrashSort",
+    "short_name": "TrashSort",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#10251F",
+    "theme_color": "#10251F",
+    "description": "Scan a waste item and identify its material.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,21 +18,62 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Scan a waste item and identify its material.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="flutter_application_2">
+  <meta name="apple-mobile-web-app-title" content="TrashSort">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>flutter_application_2</title>
+  <title>TrashSort</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#10251f">
+  <style>
+    html, body { margin: 0; background: #10251f; }
+    #app-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      text-align: center;
+      background: #10251f;
+      color: #b8f6d1;
+      font: 15px system-ui, sans-serif;
+    }
+    #app-loading h1 { margin: 12px 0 20px; color: white; font-size: 34px; }
+    #app-loading p { margin: 12px 0 0; }
+    #app-loading .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #36594a;
+      border-top-color: #b8f6d1;
+      border-radius: 50%;
+      animation: loading-spin .8s linear infinite;
+    }
+    @keyframes loading-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      #app-loading .spinner { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <main id="app-loading" role="status">
+    <img src="icons/Icon-192.png" alt="" width="104" height="104">
+    <h1>TrashSort</h1>
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Loading TrashSort…</p>
+  </main>
+  <script>
+    window.addEventListener('flutter-first-frame', () => {
+      document.getElementById('app-loading').remove();
+    }, { once: true });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
