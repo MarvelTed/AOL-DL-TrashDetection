@@ -7,22 +7,21 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-late List<CameraDescription> _cameras;
+import 'startup_screen.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  _cameras = await availableCameras();
-  runApp(const MyApp());
-}
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.loadCameras = availableCameras});
+
+  final Future<List<CameraDescription>> Function() loadCameras;
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      title: 'TrashSort',
       debugShowCheckedModeBanner: false,
-      home: FigmaScanPage(),
+      home: FigmaScanPage(loadCameras: loadCameras),
     );
   }
 }
@@ -75,7 +74,9 @@ class ScanHistoryEntry {
 }
 
 class FigmaScanPage extends StatefulWidget {
-  const FigmaScanPage({super.key});
+  const FigmaScanPage({super.key, required this.loadCameras});
+
+  final Future<List<CameraDescription>> Function() loadCameras;
 
   @override
   State<FigmaScanPage> createState() => _FigmaScanPageState();
@@ -83,9 +84,10 @@ class FigmaScanPage extends StatefulWidget {
 
 class _FigmaScanPageState extends State<FigmaScanPage> {
   CameraController? _controller;
+  List<CameraDescription> _cameras = const [];
   bool _isInitializingCamera = false;
   bool _isScanning = false;
-  bool _cameraUnavailable = false;
+  String? _cameraError;
   Uint8List? _capturedBytes;
   ScanReport? _report;
   final List<ScanHistoryEntry> _scanHistory = [];
@@ -132,16 +134,13 @@ class _FigmaScanPageState extends State<FigmaScanPage> {
     }
 
     _isInitializingCamera = true;
+    if (_cameraError != null) setState(() => _cameraError = null);
+
     try {
+      if (_cameras.isEmpty) _cameras = await widget.loadCameras();
+      if (!mounted) return;
       if (_cameras.isEmpty) {
-        _cameras = await availableCameras();
-      }
-      if (_cameras.isEmpty) {
-        if (mounted) {
-          setState(() {
-            _cameraUnavailable = true;
-          });
-        }
+        setState(() => _cameraError = 'No camera was found on this device.');
         return;
       }
 
@@ -153,25 +152,30 @@ class _FigmaScanPageState extends State<FigmaScanPage> {
         }
         await previous.dispose();
       }
+      if (!mounted) return;
 
       final controller = CameraController(
         _cameras.first,
         ResolutionPreset.high,
         enableAudio: false,
       );
-      await controller.initialize();
+      try {
+        await controller.initialize();
+      } catch (_) {
+        await controller.dispose();
+        rethrow;
+      }
       if (!mounted) {
         await controller.dispose();
         return;
       }
-      setState(() {
-        _controller = controller;
-        _cameraUnavailable = false;
-      });
+      setState(() => _controller = controller);
     } catch (_) {
+      _cameras = const [];
       if (mounted) {
         setState(() {
-          _cameraUnavailable = true;
+          _cameraError =
+              'Could not start the camera. Check camera access and try again.';
         });
       }
     } finally {
@@ -312,22 +316,10 @@ class _FigmaScanPageState extends State<FigmaScanPage> {
     final controller = _controller;
     final bool showReport = _report != null;
 
-    if (_cameraUnavailable && !showReport) {
-      return const Scaffold(
-        backgroundColor: Colors.black,
-        body: Center(
-          child: Text(
-            'No camera was found on this device.',
-            style: TextStyle(color: Colors.white),
-          ),
-        ),
-      );
-    }
-
     if (!showReport && (controller == null || !controller.value.isInitialized)) {
-      return const Scaffold(
-        backgroundColor: Colors.black,
-        body: Center(child: CircularProgressIndicator(color: _cyanBracket)),
+      return StartupScreen(
+        cameraError: _cameraError,
+        onRetry: _cameraError == null ? null : _initCamera,
       );
     }
 
